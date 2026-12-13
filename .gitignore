@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+venv/
+.env/
+.venv/
+
+data/
+datasets/
+*.fits
+*.fits.gz
+*.h5
+*.hdf5
+*.npy
+*.npz
+step6_provisional_dataset.tar.gz
+hsc_pdr3_development_inputs.tar.gz
+
+*.pt
+*.pth
+*.ckpt
+
+# Regenerable diagnostics with redundant sampled maps or obsolete placeholders.
+outputs/step5b_noise_samples.json
+outputs/step5a_psf_widths_unavailable.png
+
+# Signed ISEF approval paperwork (excluded for public repository privacy)
+SEF/02 ISEF Forms/
+
+.DS_Store
+._*
+Thumbs.db

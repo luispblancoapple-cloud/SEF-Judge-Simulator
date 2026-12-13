@@ -1,0 +1,9 @@
+manifest_row,object_id,ra_deg,dec_deg,object_category,split,local_status,reason_known
+91,HSC_NEG_B2_RG_0149,231.6266,0.72306,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown
+99,HSC_NEG_B2_RG_0098,236.3681,4.580115,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown
+101,HSC_NEG_B2_RG_0088,126.422,1.789488,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown
+109,HSC_NEG_B2_RG_0063,125.6717,2.174857,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown
+112,HSC_NEG_B2_RG_0039,235.471,0.961357,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown
+113,HSC_NEG_B2_RG_0087,235.0539,-1.32301,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown
+115,HSC_NEG_B2_RG_0092,125.3606,-1.03809,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown
+123,HSC_NEG_B2_RG_0064,228.6145,1.056928,random_galaxy,development,FITS file not found in development actual cutouts,No download log/report in repo; exact cause unknown

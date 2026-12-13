@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lens Lab | Simulated Lens Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">L</div><div><strong>Lens Lab</strong><span>Simulated lens explorer</span></div></div>
+    <div class="top-note"><span class="live-dot"></span> STEP 6 SIMULATIONS <span class="divider">•</span> <span id="total-count">LOADING SCENES</span></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">STEP 6 · SIMULATED DATA</div><h1>See what can hide a lens</h1><p>Browse the simulated lenses and change one observing effect at a time.</p></div>
+      <div class="legend"><span><i class="dot clean"></i>Scene before observation</span><span><i class="dot sim"></i>Simulated observation</span></div>
+    </section>
+    <section class="workspace">
+      <aside class="rail">
+        <div class="rail-heading"><span>CHANGE ONE THING</span><span class="tiny-tag">3 SLIDERS</span></div>
+        <button class="mode active" data-mode="psf"><span class="mode-icon">◌</span><span><b>Blur</b><small>How spread out is the light?</small></span><span class="chev">›</span></button>
+        <button class="mode" data-mode="noise"><span class="mode-icon">⠿</span><span><b>Image grain</b><small>How noisy is the picture?</small></span><span class="chev">›</span></button>
+        <button class="mode" data-mode="contrast"><span class="mode-icon">◐</span><span><b>Lens brightness</b><small>Lens galaxy compared with arc</small></span><span class="chev">›</span></button>
+        <div class="rail-help"><div class="help-icon">i</div><p>These are <b>simulated lenses</b>. HSC supplies measured blur and noise settings; the noise itself is newly generated.</p></div>
+      </aside>
+      <section class="main-panel">
+        <div class="panel-top">
+          <div class="object-nav"><button id="prev" class="nav-arrow" aria-label="Previous scene">‹</button><div><span class="eyebrow">SIMULATED LENS</span><h2 id="object-title">Loading…</h2></div><button id="next" class="nav-arrow" aria-label="Next scene">›</button></div>
+          <div class="counter"><span id="position">1</span><span class="muted" id="count-tail"> / …</span></div>
+        </div>
+        <div class="filters"><label class="scene-picker-label">Simulated lenses <select id="scene-select" aria-label="Choose a simulated lens"><option value="">Loading scene IDs…</option></select></label><label>Batch <select id="batch"><option value="all">All batches</option><option value="1">Batch 1</option><option value="2">Batch 2</option><option value="3">Batch 3</option></select></label><label>Data split <select id="split"><option value="all">All splits</option><option value="train">Train</option><option value="validation">Validation</option><option value="test">Test</option></select></label><div class="key-help">Type an ID in the menu, or use ← →</div></div>
+        <div class="image-grid">
+          <article class="image-card"><div class="image-head"><div><span class="eyebrow">INPUT SCENE</span><h3>Before blur and noise</h3></div><span class="pill pill-clean">SIMULATION</span></div><div class="image-stage"><img id="clean" alt="Simulated lens scene before blur and noise"></div><div class="image-foot"><span>Foreground galaxy + lensed arc</span><span class="stretch-label">same brightness scale</span></div></article>
+          <article class="image-card sim-card"><div class="image-head"><div><span class="eyebrow">AFTER OBSERVING EFFECTS</span><h3>What a telescope image could look like</h3></div><span class="pill pill-sim">SLIDER PREVIEW</span></div><div class="image-stage"><img id="observed" alt="Simulated telescope image"><div id="loading" class="loading">Updating scene…</div></div><div class="image-foot"><span id="sim-caption">Simulated observation</span><span class="stretch-label">same brightness scale</span></div></article>
+        </div>
+        <div class="control-card">
+          <div class="control-copy"><span class="eyebrow" id="control-eyebrow">HSC MEASURED BLUR</span><h3 id="control-title">Pick a blur example</h3><p id="control-description">The slider chooses a real blur pattern measured from the HSC development images.</p></div>
+          <div class="slider-area"><div class="slider-label"><span id="range-min">Smallest measured</span><strong id="slider-value">50%</strong><span id="range-max">Largest measured</span></div><input id="slider" type="range" min="0" max="100" value="50" step="1"><div class="slider-foot"><span id="setting-note">Blur and noise sliders select measured HSC examples. Brightness range is still exploratory.</span><button id="reset" class="reset">Reset</button></div></div>
+        </div>
+        <div class="meta-row"><div class="meta-card"><span class="eyebrow">SCENE DETAILS</span><div class="chips" id="object-chips"></div></div><div class="meta-card"><span class="eyebrow">SELECTED HSC SETTINGS</span><div class="chips" id="data-chips"></div></div></div>
+        <div class="status-line" id="status">Loading Step 6 simulated lenses…</div>
+      </section>
+    </section>
+    <footer><span>Lens Lab · Step 6 scene explorer</span><span>Brightness slider range is exploratory until foreground and arc light are measured separately in real lenses.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

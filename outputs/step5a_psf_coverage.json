@@ -1,0 +1,39 @@
+{
+  "development_cutouts_available": 115,
+  "measured_development_psfs": 107,
+  "cutouts_without_measured_psf": [
+    {
+      "manifest_row": 2,
+      "object_id": "233230+003821"
+    },
+    {
+      "manifest_row": 3,
+      "object_id": "232547+003739"
+    },
+    {
+      "manifest_row": 37,
+      "object_id": "022610-042011"
+    },
+    {
+      "manifest_row": 39,
+      "object_id": "022346-053418"
+    },
+    {
+      "manifest_row": 54,
+      "object_id": "HSC_NEG_B2_0025"
+    },
+    {
+      "manifest_row": 67,
+      "object_id": "HSC_NEG_B2_0073"
+    },
+    {
+      "manifest_row": 68,
+      "object_id": "HSC_NEG_B2_0077"
+    },
+    {
+      "manifest_row": 76,
+      "object_id": "HSC_NEG_B2_0099"
+    }
+  ],
+  "matching_method": "RA/Dec parsed from PSF Picker filename"
+}

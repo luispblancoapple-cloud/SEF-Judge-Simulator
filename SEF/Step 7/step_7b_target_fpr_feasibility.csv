@@ -1,0 +1,8 @@
+target_fpr,target_fpr_pct,n_negatives,expected_false_positives,std_error,relative_std_error_pct,wilson_95_ci_lower_pct,wilson_95_ci_upper_pct,meaningful_to_evaluate,statistical_status
+0.001,0.10%,1000,1.0,0.001,99.9%,0.02%,0.56%,False,UNRELIABLE (Too few expected negatives; noise dominates)
+0.005,0.50%,1000,5.0,0.0022,44.6%,0.21%,1.17%,True,"MARGINAL (Detectable, but report wide confidence bounds)"
+0.01,1.00%,1000,10.0,0.0031,31.5%,0.54%,1.83%,True,"RECOMMENDED (High Statistical Power, RSE <= 35%)"
+0.02,2.00%,1000,20.0,0.0044,22.1%,1.30%,3.07%,True,"RECOMMENDED (High Statistical Power, RSE <= 35%)"
+0.03,3.00%,1000,30.0,0.0054,18.0%,2.11%,4.25%,True,"RECOMMENDED (High Statistical Power, RSE <= 35%)"
+0.05,5.00%,1000,50.0,0.0069,13.8%,3.81%,6.53%,True,"RECOMMENDED (High Statistical Power, RSE <= 35%)"
+0.1,10.00%,1000,100.0,0.0095,9.5%,8.29%,12.02%,True,"RECOMMENDED (High Statistical Power, RSE <= 35%)"

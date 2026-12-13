@@ -1,0 +1,60 @@
+{
+  "scene_parameters": {
+    "renderer": "Lenstronomy",
+    "mass_model": "SIS",
+    "einstein_radius_arcsec": 0.7,
+    "lens_center_arcsec": [
+      0.0,
+      0.0
+    ],
+    "source_position_arcsec": [
+      0.16,
+      0.04
+    ],
+    "foreground_light_model": "SERSIC_ELLIPSE",
+    "foreground_magnitude": 21.5,
+    "foreground_effective_radius_arcsec": 0.7,
+    "foreground_sersic_index": 4.0,
+    "foreground_ellipticity_e1": 0.1,
+    "foreground_ellipticity_e2": -0.03,
+    "source_light_model": "SERSIC_ELLIPSE",
+    "source_magnitude_before_lensing": 24.0,
+    "source_intrinsic_flux_dn_in_cutout": 15.848931924611142,
+    "source_lensed_flux_dn_in_cutout": 153.07598565529906,
+    "lens_magnification_in_cutout": 9.658441741275562,
+    "source_effective_radius_arcsec": 0.12,
+    "source_sersic_index": 1.0,
+    "source_ellipticity_e1": 0.1,
+    "source_ellipticity_e2": 0.05,
+    "image_shape_yx": [
+      96,
+      96
+    ],
+    "pixel_scale_arcsec_per_pixel": 0.168,
+    "supersampling_factor": 3,
+    "magnitude_zero_point_mag_per_dn": 27.0,
+    "brightness_unit": "DN/pixel",
+    "magnitude_flux_definition": "Flux is normalized inside this finite rendered cutout; light outside the cutout is not included."
+  },
+  "psf": {
+    "source": "development_hsc_psf_kernel",
+    "psf_id": "3649",
+    "kernel_file": "psf development/57-psf-calexp-pdr3_wide-HSC-I-9611-1,2-210.91830-0.42405.fits",
+    "fwhm_arcsec": 1.046731976252855,
+    "pixel_scale_arcsec_per_pixel": 0.168,
+    "normalization_sum_before": 0.9999987173049651,
+    "kernel_shape": [
+      43,
+      43
+    ],
+    "is_placeholder": false
+  },
+  "extra": {
+    "manifest_row": 56,
+    "object_id": "HSC_NEG_B2_0033",
+    "measured_equivalent_fwhm_arcsec": 1.046731976252855,
+    "negative_pixel_count_preserved": 449,
+    "negative_flux_fraction_preserved": 0.0008437615883089238,
+    "notice": "Measured local HSC PSF model; not a Gaussian placeholder."
+  }
+}

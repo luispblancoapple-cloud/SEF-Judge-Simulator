@@ -1,0 +1,242 @@
+{
+  "checkpoint_epoch": 6,
+  "checkpoint_selection_metric": "minimum validation cross-entropy loss",
+  "condition": "without_noise_randomization",
+  "datasets": {
+    "condition_budget_checks": {
+      "all_five_conditions_checked": [
+        "fixed",
+        "full_randomization",
+        "without_blur_randomization",
+        "without_noise_randomization",
+        "without_contrast_randomization"
+      ],
+      "counts_by_condition_and_split": {
+        "fixed": {
+          "train": {
+            "examples": 2520,
+            "label_0": 1260,
+            "label_1": 1260
+          },
+          "validation": {
+            "examples": 540,
+            "label_0": 270,
+            "label_1": 270
+          }
+        },
+        "full_randomization": {
+          "train": {
+            "examples": 2520,
+            "label_0": 1260,
+            "label_1": 1260
+          },
+          "validation": {
+            "examples": 540,
+            "label_0": 270,
+            "label_1": 270
+          }
+        },
+        "without_blur_randomization": {
+          "train": {
+            "examples": 2520,
+            "label_0": 1260,
+            "label_1": 1260
+          },
+          "validation": {
+            "examples": 540,
+            "label_0": 270,
+            "label_1": 270
+          }
+        },
+        "without_contrast_randomization": {
+          "train": {
+            "examples": 2520,
+            "label_0": 1260,
+            "label_1": 1260
+          },
+          "validation": {
+            "examples": 540,
+            "label_0": 270,
+            "label_1": 270
+          }
+        },
+        "without_noise_randomization": {
+          "train": {
+            "examples": 2520,
+            "label_0": 1260,
+            "label_1": 1260
+          },
+          "validation": {
+            "examples": 540,
+            "label_0": 270,
+            "label_1": 270
+          }
+        }
+      },
+      "same_architecture_and_training_configuration": true,
+      "same_training_validation_example_and_class_counts": true
+    },
+    "normalization": {
+      "applied_unchanged_to_validation_and_test": true,
+      "mean_from_training_pixels_only": 0.0427808408934908,
+      "std_from_training_pixels_only": 0.2743960182994819
+    },
+    "split_checks": {
+      "controlled_test_variants_pair_scene_label_aligned": true,
+      "heldout_test_pair_count": 270,
+      "pair_splits_disjoint": true,
+      "train_pair_count": 1260,
+      "validation_pair_count": 270
+    },
+    "step6_qc_status": "PASS",
+    "training_examples": 2520,
+    "validation_examples": 540
+  },
+  "heldout_test": {
+    "blur_stress": {
+      "accuracy": 0.9925925925925926,
+      "average_precision": 1.0,
+      "false_positive_rate": 0.014814814814814815,
+      "false_positive_rate_wilson_95": [
+        0.005775877859582057,
+        0.037466145724756476
+      ],
+      "fn": 0,
+      "fp": 4,
+      "n_examples": 540,
+      "n_negative": 270,
+      "n_positive": 270,
+      "recall": 1.0,
+      "recall_wilson_95": [
+        0.9859719604283536,
+        1.0
+      ],
+      "roc_auc": 1.0,
+      "threshold": 0.018231797963380814,
+      "tn": 266,
+      "tp": 270
+    },
+    "contrast_high": {
+      "accuracy": 1.0,
+      "average_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "false_positive_rate_wilson_95": [
+        0.0,
+        0.014028039571646583
+      ],
+      "fn": 0,
+      "fp": 0,
+      "n_examples": 540,
+      "n_negative": 270,
+      "n_positive": 270,
+      "recall": 1.0,
+      "recall_wilson_95": [
+        0.9859719604283536,
+        1.0
+      ],
+      "roc_auc": 1.0,
+      "threshold": 0.018231797963380814,
+      "tn": 270,
+      "tp": 270
+    },
+    "contrast_low": {
+      "accuracy": 0.9425925925925925,
+      "average_precision": 1.0,
+      "false_positive_rate": 0.11481481481481481,
+      "false_positive_rate_wilson_95": [
+        0.08207506155769631,
+        0.15836135411231292
+      ],
+      "fn": 0,
+      "fp": 31,
+      "n_examples": 540,
+      "n_negative": 270,
+      "n_positive": 270,
+      "recall": 1.0,
+      "recall_wilson_95": [
+        0.9859719604283536,
+        1.0
+      ],
+      "roc_auc": 1.0,
+      "threshold": 0.018231797963380814,
+      "tn": 239,
+      "tp": 270
+    },
+    "noise_stress": {
+      "accuracy": 0.8666666666666667,
+      "average_precision": 1.0,
+      "false_positive_rate": 0.26666666666666666,
+      "false_positive_rate_wilson_95": [
+        0.21746154732077752,
+        0.3224182044793242
+      ],
+      "fn": 0,
+      "fp": 72,
+      "n_examples": 540,
+      "n_negative": 270,
+      "n_positive": 270,
+      "recall": 1.0,
+      "recall_wilson_95": [
+        0.9859719604283536,
+        1.0
+      ],
+      "roc_auc": 1.0,
+      "threshold": 0.018231797963380814,
+      "tn": 198,
+      "tp": 270
+    },
+    "reference": {
+      "accuracy": 0.9888888888888889,
+      "average_precision": 1.0,
+      "false_positive_rate": 0.022222222222222223,
+      "false_positive_rate_wilson_95": [
+        0.010223507349966372,
+        0.04762550824071814
+      ],
+      "fn": 0,
+      "fp": 6,
+      "n_examples": 540,
+      "n_negative": 270,
+      "n_positive": 270,
+      "recall": 1.0,
+      "recall_wilson_95": [
+        0.9859719604283536,
+        1.0
+      ],
+      "roc_auc": 1.0,
+      "threshold": 0.018231797963380814,
+      "tn": 264,
+      "tp": 270
+    }
+  },
+  "scientific_scope": "Provisional simulated pipeline verification only. These metrics do not establish real-HSC lens recall or a final calibrated operating point.",
+  "seed": 11,
+  "selected_threshold": 0.018231797963380814,
+  "target_validation_fpr": 0.05,
+  "threshold_selection_rule": "maximum validation recall among empirical thresholds with validation FPR <= target",
+  "validation_at_selected_threshold": {
+    "accuracy": 0.9944444444444445,
+    "false_positive_rate": 0.011111111111111112,
+    "false_positive_rate_wilson_95": [
+      0.003785840092852641,
+      0.03215268748831291
+    ],
+    "fn": 0,
+    "fp": 3,
+    "n_examples": 540,
+    "n_negative": 270,
+    "n_positive": 270,
+    "recall": 1.0,
+    "recall_wilson_95": [
+      0.9859719604283536,
+      1.0
+    ],
+    "threshold": 0.018231797963380814,
+    "tn": 267,
+    "tp": 270
+  },
+  "validation_score_curves": {
+    "average_precision": 0.9999592999593,
+    "roc_auc": 0.9999588477366255
+  }
+}

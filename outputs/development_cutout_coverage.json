@@ -1,0 +1,86 @@
+{
+  "manifest_path": "development only final part 4 C.csv",
+  "eligible_development_objects_in_manifest": 123,
+  "cutouts_read": 115,
+  "missing_manifest_rows": [
+    {
+      "manifest_row": 91,
+      "object_id": "HSC_NEG_B2_RG_0149",
+      "object_category": "random_galaxy"
+    },
+    {
+      "manifest_row": 99,
+      "object_id": "HSC_NEG_B2_RG_0098",
+      "object_category": "random_galaxy"
+    },
+    {
+      "manifest_row": 101,
+      "object_id": "HSC_NEG_B2_RG_0088",
+      "object_category": "random_galaxy"
+    },
+    {
+      "manifest_row": 109,
+      "object_id": "HSC_NEG_B2_RG_0063",
+      "object_category": "random_galaxy"
+    },
+    {
+      "manifest_row": 112,
+      "object_id": "HSC_NEG_B2_RG_0039",
+      "object_category": "random_galaxy"
+    },
+    {
+      "manifest_row": 113,
+      "object_id": "HSC_NEG_B2_RG_0087",
+      "object_category": "random_galaxy"
+    },
+    {
+      "manifest_row": 115,
+      "object_id": "HSC_NEG_B2_RG_0092",
+      "object_category": "random_galaxy"
+    },
+    {
+      "manifest_row": 123,
+      "object_id": "HSC_NEG_B2_RG_0064",
+      "object_category": "random_galaxy"
+    }
+  ],
+  "filters_present": [
+    "i",
+    "i2"
+  ],
+  "image_shapes_yx": [
+    [
+      178,
+      181
+    ],
+    [
+      179,
+      179
+    ],
+    [
+      179,
+      180
+    ],
+    [
+      180,
+      178
+    ],
+    [
+      180,
+      179
+    ],
+    [
+      180,
+      180
+    ],
+    [
+      181,
+      178
+    ],
+    [
+      181,
+      179
+    ]
+  ],
+  "data_split_used": "development only"
+}

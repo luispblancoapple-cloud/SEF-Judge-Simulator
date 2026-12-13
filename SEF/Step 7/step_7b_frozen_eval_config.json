@@ -1,0 +1,50 @@
+{
+    "metadata": {
+        "step": "Step 7B - Evaluation Configuration",
+        "partner": "Luis Blanco (Partner 1 / B)",
+        "date_finalized": "2026-11-03 11:36:22",
+        "model_checkpoint": "best_full_lens_model.pth",
+        "manifest_file": "full_dataset_manifest.csv"
+    },
+    "frozen_threshold": {
+        "operating_threshold": 0.05094994994994995,
+        "selection_strategy": "target_fpr",
+        "target_fpr": 0.02,
+        "rationale": "Constrained optimization: lowest threshold yielding validation FPR <= 0.0200 (2.0%)"
+    },
+    "validation_benchmark": {
+        "threshold": 0.05094994994994995,
+        "tp": 998,
+        "fp": 20,
+        "tn": 980,
+        "fn": 2,
+        "total_positives": 1000,
+        "total_negatives": 1000,
+        "total_samples": 2000,
+        "recall": 0.998,
+        "recall_95_ci": [
+            0.9927,
+            0.9995
+        ],
+        "fpr": 0.02,
+        "fpr_95_ci": [
+            0.013,
+            0.0307
+        ],
+        "specificity": 0.98,
+        "precision": 0.9803536345776032,
+        "f1_score": 0.9890981169474727,
+        "accuracy": 0.989
+    },
+    "summary_auc": {
+        "roc_auc": 0.999921,
+        "average_precision": 0.9999233421750826
+    },
+    "sample_size_justification": {
+        "n_negatives": 1000,
+        "target_fpr": 0.02,
+        "expected_false_positives": 20.0,
+        "statistical_power_status": "RECOMMENDED (High Statistical Power, RSE <= 35%)",
+        "notes": "Chosen target FPR satisfies minimum expected FP counts (>=10) for low relative uncertainty."
+    }
+}

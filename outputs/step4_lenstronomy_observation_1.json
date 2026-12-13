@@ -1,0 +1,336 @@
+{
+  "scene_parameters": {
+    "renderer": "Lenstronomy",
+    "mass_model": "SIS",
+    "einstein_radius_arcsec": 0.7,
+    "lens_center_arcsec": [
+      0.0,
+      0.0
+    ],
+    "source_position_arcsec": [
+      0.16,
+      0.04
+    ],
+    "foreground_light_model": "SERSIC_ELLIPSE",
+    "foreground_magnitude": 21.5,
+    "foreground_effective_radius_arcsec": 0.7,
+    "foreground_sersic_index": 4.0,
+    "foreground_ellipticity_e1": 0.1,
+    "foreground_ellipticity_e2": -0.03,
+    "source_light_model": "SERSIC_ELLIPSE",
+    "source_magnitude_before_lensing": 24.0,
+    "source_intrinsic_flux_dn_in_cutout": 15.848931924611142,
+    "source_lensed_flux_dn_in_cutout": 153.07598565529906,
+    "lens_magnification_in_cutout": 9.658441741275562,
+    "source_effective_radius_arcsec": 0.12,
+    "source_sersic_index": 1.0,
+    "source_ellipticity_e1": 0.1,
+    "source_ellipticity_e2": 0.05,
+    "image_shape_yx": [
+      96,
+      96
+    ],
+    "pixel_scale_arcsec_per_pixel": 0.168,
+    "supersampling_factor": 3,
+    "magnitude_zero_point_mag_per_dn": 27.0,
+    "brightness_unit": "DN/pixel",
+    "magnitude_flux_definition": "Flux is normalized inside this finite rendered cutout; light outside the cutout is not included."
+  },
+  "psf": {
+    "source": "development_hsc_psf_kernel",
+    "psf_id": "1090",
+    "kernel_file": "psf development/89-psf-calexp-pdr3_wide-HSC-I-8527-7,3-39.61679--5.35620.fits",
+    "fwhm_arcsec": 1.0548645978443123,
+    "pixel_scale_arcsec_per_pixel": 0.168,
+    "normalization_sum_before": 1.000005329678432,
+    "kernel_shape": [
+      41,
+      41
+    ],
+    "is_placeholder": false
+  },
+  "noise": {
+    "model": "zero-mean Gaussian residuals with per-pixel HSC variance",
+    "variance_source": "Full VARIANCE map from HSC_NEG_B2_0140 (i-band)",
+    "image_unit": "DN/pixel",
+    "variance_unit": "(DN/pixel)^2",
+    "noise_sigma_unit": "DN/pixel",
+    "variance_scale_applied": 1.0,
+    "seed": 20261203,
+    "source_poisson_added": false,
+    "correlation_model": {
+      "method": "Fourier filtering from measured 2-D autocorrelation",
+      "correlation_kernel_shape": [
+        9,
+        9
+      ],
+      "correlation_kernel": [
+        [
+          -0.0014890029710144118,
+          -0.0021421377613178466,
+          -0.009402425782183315,
+          0.005575526359524798,
+          -0.018125415224019156,
+          0.00029655568442112914,
+          0.007530634724069967,
+          -0.008549393126049283,
+          0.006038871454012107
+        ],
+        [
+          0.00031420661400485145,
+          0.00514982360458388,
+          -0.005623593961354798,
+          0.01134562921592494,
+          0.022923263483598588,
+          -0.014726696248876391,
+          0.0028844922197403377,
+          0.010196485623648947,
+          -0.0007475494361809483
+        ],
+        [
+          0.0010517683278477633,
+          0.006998113662126654,
+          -0.0048649044735892275,
+          0.0012626351914125835,
+          -0.013393880203364275,
+          -0.003232675245308121,
+          0.0035733484909171707,
+          0.00012197834345223848,
+          -0.0021157188154905747
+        ],
+        [
+          0.0038031602232425636,
+          0.006243310048981782,
+          7.832626952349973e-06,
+          0.0028324747718736602,
+          0.03205633189746308,
+          0.013996090640314294,
+          0.006658780968055403,
+          0.005843241286982971,
+          0.00470474518520316
+        ],
+        [
+          -0.0235323163386391,
+          0.013317323899458776,
+          -0.019982496491119578,
+          0.0320653381668432,
+          1.0,
+          0.0320653381668432,
+          -0.019982496491119578,
+          0.013317323899458776,
+          -0.0235323163386391
+        ],
+        [
+          0.00470474518520316,
+          0.005843241286982971,
+          0.006658780968055403,
+          0.013996090640314294,
+          0.03205633189746308,
+          0.0028324747718736602,
+          7.832626952349973e-06,
+          0.006243310048981782,
+          0.0038031602232425636
+        ],
+        [
+          -0.0021157188154905747,
+          0.00012197834345223848,
+          0.0035733484909171707,
+          -0.003232675245308121,
+          -0.013393880203364275,
+          0.0012626351914125835,
+          -0.0048649044735892275,
+          0.006998113662126654,
+          0.0010517683278477633
+        ],
+        [
+          -0.0007475494361809483,
+          0.010196485623648947,
+          0.0028844922197403377,
+          -0.014726696248876391,
+          0.022923263483598588,
+          0.01134562921592494,
+          -0.005623593961354798,
+          0.00514982360458388,
+          0.00031420661400485145
+        ],
+        [
+          0.006038871454012107,
+          -0.008549393126049283,
+          0.007530634724069967,
+          0.00029655568442112914,
+          -0.018125415224019156,
+          0.005575526359524798,
+          -0.009402425782183315,
+          -0.0021421377613178466,
+          -0.0014890029710144118
+        ]
+      ],
+      "negative_power_fraction_clipped": 0.0,
+      "edge_wraparound_reduced_by_padding": true
+    },
+    "noise_draw_count": 1,
+    "variance_map": {
+      "source_fits_file": "development actual cutouts/89-cutout-HSC-I-8527-pdr3_wide.fits",
+      "source_pixel_scale_arcsec_per_pixel": 0.16799999999990237,
+      "target_pixel_scale_arcsec_per_pixel": 0.168,
+      "variance_map_crop_or_pad": {
+        "source_shape_yx": [
+          180,
+          180
+        ],
+        "target_shape_yx": [
+          96,
+          96
+        ],
+        "crop_top_bottom": [
+          42,
+          42
+        ],
+        "crop_left_right": [
+          42,
+          42
+        ],
+        "pad_top_bottom": [
+          0,
+          0
+        ],
+        "pad_left_right": [
+          0,
+          0
+        ],
+        "pixel_scale_changed": false,
+        "pad_value": 0.018523013219237328
+      },
+      "invalid_source_variance_pixels_filled": 24,
+      "invalid_pixel_fill_method": "nearest usable variance pixel",
+      "variance_scale_header_unapplied": 1.15194109878788,
+      "variance_scale_applied": 1.0
+    }
+  },
+  "sampled_development_noise_condition": {
+    "manifest_row": 88,
+    "object_id": "HSC_NEG_B2_0140",
+    "filter": "i",
+    "variance_median_dn2": 0.018523013219237328,
+    "variance_p16_dn2": 0.01753448136150837,
+    "variance_p84_dn2": 0.0195367019623518,
+    "noise_sigma_median_dn": 0.13609927707095776,
+    "variance_fits_file": "development actual cutouts/89-cutout-HSC-I-8527-pdr3_wide.fits",
+    "correlation_kernel": [
+      [
+        -0.0014890029710144118,
+        -0.0021421377613178466,
+        -0.009402425782183315,
+        0.005575526359524798,
+        -0.018125415224019156,
+        0.00029655568442112914,
+        0.007530634724069967,
+        -0.008549393126049283,
+        0.006038871454012107
+      ],
+      [
+        0.00031420661400485145,
+        0.00514982360458388,
+        -0.005623593961354798,
+        0.01134562921592494,
+        0.022923263483598588,
+        -0.014726696248876391,
+        0.0028844922197403377,
+        0.010196485623648947,
+        -0.0007475494361809483
+      ],
+      [
+        0.0010517683278477633,
+        0.006998113662126654,
+        -0.0048649044735892275,
+        0.0012626351914125835,
+        -0.013393880203364275,
+        -0.003232675245308121,
+        0.0035733484909171707,
+        0.00012197834345223848,
+        -0.0021157188154905747
+      ],
+      [
+        0.0038031602232425636,
+        0.006243310048981782,
+        7.832626952349973e-06,
+        0.0028324747718736602,
+        0.03205633189746308,
+        0.013996090640314294,
+        0.006658780968055403,
+        0.005843241286982971,
+        0.00470474518520316
+      ],
+      [
+        -0.0235323163386391,
+        0.013317323899458776,
+        -0.019982496491119578,
+        0.0320653381668432,
+        1.0,
+        0.0320653381668432,
+        -0.019982496491119578,
+        0.013317323899458776,
+        -0.0235323163386391
+      ],
+      [
+        0.00470474518520316,
+        0.005843241286982971,
+        0.006658780968055403,
+        0.013996090640314294,
+        0.03205633189746308,
+        0.0028324747718736602,
+        7.832626952349973e-06,
+        0.006243310048981782,
+        0.0038031602232425636
+      ],
+      [
+        -0.0021157188154905747,
+        0.00012197834345223848,
+        0.0035733484909171707,
+        -0.003232675245308121,
+        -0.013393880203364275,
+        0.0012626351914125835,
+        -0.0048649044735892275,
+        0.006998113662126654,
+        0.0010517683278477633
+      ],
+      [
+        -0.0007475494361809483,
+        0.010196485623648947,
+        0.0028844922197403377,
+        -0.014726696248876391,
+        0.022923263483598588,
+        0.01134562921592494,
+        -0.005623593961354798,
+        0.00514982360458388,
+        0.00031420661400485145
+      ],
+      [
+        0.006038871454012107,
+        -0.008549393126049283,
+        0.007530634724069967,
+        0.00029655568442112914,
+        -0.018125415224019156,
+        0.005575526359524798,
+        -0.009402425782183315,
+        -0.0021421377613178466,
+        -0.0014890029710144118
+      ]
+    ],
+    "correlation_kernel_radius_pixels": 4,
+    "seed": 20261102,
+    "sampling_unit": "development cutout; applied identically to both classes",
+    "correlation_model": "measured 2-D blank-sky kernel from this cutout"
+  },
+  "sampled_development_psf": {
+    "manifest_row": 88,
+    "object_id": "HSC_NEG_B2_0140",
+    "psf_id": "1090",
+    "file": "psf development/89-psf-calexp-pdr3_wide-HSC-I-8527-7,3-39.61679--5.35620.fits",
+    "measured_equivalent_fwhm_arcsec": 1.0548645978443123,
+    "negative_pixel_count_preserved": 429,
+    "negative_flux_fraction_preserved": 0.004345268368995195,
+    "normalization_sum_before": 1.000005329678432
+  },
+  "demo_notice": "Lenstronomy SIS lens with a measured local HSC PSF, full HSC variance map, and matched measured noise-correlation kernel."
+}

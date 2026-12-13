@@ -1,0 +1,24 @@
+{
+  "data_loading_seconds": 1.3039334160275757,
+  "epoch_seconds": [
+    46.414553790935315,
+    46.1426945409039,
+    47.22711054200772,
+    63.05343670793809,
+    50.23857708298601,
+    49.743424457963556,
+    49.893054708023556,
+    49.34110945800785,
+    58.088229084038176,
+    53.411248375079595
+  ],
+  "epochs": 10,
+  "estimate_note": "Linear projection from this measured condition/seed run. It excludes interruptions, reruns, and report/analysis time; device contention or parallel runs change wall time.",
+  "estimated_15_run_serial_hours": 2.1467649869790573,
+  "estimated_15_run_serial_seconds": 7728.353953124606,
+  "mean_epoch_seconds": 51.355343874788375,
+  "run_elapsed_seconds_including_data_load_and_training": 515.2235968749737,
+  "steps_per_epoch": 79,
+  "training_and_validation_seconds": 513.9196634589462,
+  "training_examples_per_epoch": 2520
+}
