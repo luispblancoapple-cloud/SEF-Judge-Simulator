@@ -103,6 +103,13 @@ const els = {
   exportCustomJsonBtn: document.getElementById("export-custom-json-btn"),
   clearCustomQuestionsBtn: document.getElementById("clear-custom-questions-btn"),
   importStatusBanner: document.getElementById("import-status-banner"),
+  settingsOpenBtn: document.getElementById("settings-open-btn"),
+  settingsCloseBtn: document.getElementById("settings-close-btn"),
+  settingsDoneBtn: document.getElementById("settings-done-btn"),
+  settingsModal: document.getElementById("settings-modal"),
+  openHistoryBtn: document.getElementById("open-history-btn"),
+  modalTabs: Array.from(document.querySelectorAll(".modal-tab")),
+  modalPanes: Array.from(document.querySelectorAll(".modal-pane")),
 };
 
 function loadCustomQuestions() {
@@ -285,40 +292,43 @@ function loadQuestion(question, isFollowUp = false) {
   state.isFollowUpMode = isFollowUp;
 
   els.qDiffBadge.textContent = DIFFICULTY_OPTIONS[question.difficulty] || question.difficulty;
-  els.qDiffBadge.className = `pill ${
+  els.qDiffBadge.className = `mini-tag ${
     question.difficulty === "adversarial"
-      ? "pill-danger"
+      ? "tag-danger"
       : question.difficulty === "hard"
-        ? "pill-warn"
-        : "pill-clean"
+        ? "tag-warn"
+        : "tag-clean"
   }`;
   els.qPersonaBadge.textContent = PERSONA_OPTIONS[question.persona] || question.persona;
   els.qRoleBadge.textContent = ROLE_OPTIONS[question.role] || question.role;
   els.qTopicBadge.textContent = question.topic;
 
   if (els.modeSelect.value === "mock5" && state.mockQueue.length > 0) {
-    els.roundCounter.textContent = `MOCK ROUND · Q${state.mockPos + 1} / ${state.mockQueue.length}`;
+    els.roundCounter.textContent = `MOCK · ${state.mockPos + 1} / ${state.mockQueue.length}`;
   } else {
     els.roundCounter.textContent = `DRILL · ${state.currentIdx + 1} / ${state.filteredQuestions.length}`;
   }
 
   const activeText = isFollowUp ? question.follow_up_prompt : question.question_text;
   els.questionIdLabel.textContent = isFollowUp
-    ? `FOLLOW-UP TO ${question.id} · ${question.topic.toUpperCase()}`
-    : `QUESTION ${question.id} · ${question.topic.toUpperCase()}`;
+    ? `FOLLOW-UP · ${question.id}`
+    : `${question.id}`;
   els.questionText.textContent = activeText;
   els.followupBanner.hidden = !isFollowUp;
   if (isFollowUp) {
     els.followupBannerNote.textContent = `Probing deeper on ${question.topic} based on your previous answer.`;
   }
 
-  // Clear transcript & previous scorecard
+  // Clear transcript & keep post-submission breakdown hidden until submit
   els.answerTextarea.value = "";
-  els.interimBox.textContent = "Press Start Recording and speak naturally, or type your defense below.";
+  els.interimBox.textContent = "";
   state.elapsedSeconds = 0;
   els.elapsedClock.textContent = "00:00";
   updateLiveWordStats();
   els.scorecardPanel.hidden = true;
+  if (els.modeSelect.value !== "mock5") {
+    els.mockSummaryPanel.hidden = true;
+  }
   els.goldDrawer.open = false;
 
   resetAndStartCountdown();
@@ -347,15 +357,14 @@ function startMockRound() {
 function initSpeechRecognition() {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
-    els.micSupportBadge.textContent = "Mic STT Unavailable — Type Answer";
+    els.micSupportBadge.textContent = "Type Answer (No STT)";
     els.micSupportBadge.classList.add("unavailable");
     els.recordBtn.disabled = true;
-    els.interimBox.textContent =
-      "Your browser does not expose Web SpeechRecognition (try Chrome/Edge), or type directly below.";
+    els.interimBox.textContent = "";
     return;
   }
 
-  els.micSupportBadge.textContent = "Mic Ready (Web Speech)";
+  els.micSupportBadge.textContent = "Mic Ready";
   els.micSupportBadge.classList.add("ready");
 
   const rec = new SpeechRec();
@@ -419,7 +428,8 @@ function startRecording() {
   state.isRecording = true;
   state.recordStartMs = Date.now() - state.elapsedSeconds * 1000;
   els.recordBtn.classList.add("recording");
-  els.recordBtnLabel.textContent = "Stop Recording";
+  els.recordBtnLabel.textContent = "Recording…";
+  els.recordBtnLabel.hidden = false;
   els.interimBox.textContent = "Listening… speak clearly at ~130–150 words/min.";
 
   state.elapsedTimerId = setInterval(() => {
@@ -443,7 +453,8 @@ function stopRecordingIfActive() {
   }
   els.recordBtn.classList.remove("recording");
   els.recordBtnLabel.textContent = "Start Recording";
-  els.interimBox.textContent = "Recording stopped. Review/edit transcript below, then click Submit Answer.";
+  els.recordBtnLabel.hidden = true;
+  els.interimBox.textContent = "Recording stopped. Click Submit Response when ready.";
   if (state.recognition) {
     try {
       state.recognition.stop();
@@ -457,7 +468,7 @@ function updateLiveWordStats() {
   const txt = els.answerTextarea.value.trim();
   const count = txt ? txt.split(/\s+/).length : 0;
   const est = Math.round((count / 140) * 60);
-  els.liveWordStats.textContent = `${count} words · ~${est}s estimated speaking time`;
+  els.liveWordStats.textContent = `${count} words · ~${est}s`;
 }
 
 // Grading & Scorecard Rendering
@@ -807,8 +818,50 @@ function goToPrevQuestion() {
   loadQuestion(state.filteredQuestions[state.currentIdx], false);
 }
 
+function activateModalTab(tabId) {
+  for (const tabBtn of els.modalTabs) {
+    const isMatch = tabBtn.dataset.tab === tabId;
+    tabBtn.classList.toggle("active", isMatch);
+  }
+  for (const pane of els.modalPanes) {
+    const isMatch = pane.id === tabId;
+    pane.classList.toggle("active", isMatch);
+    pane.hidden = !isMatch;
+  }
+}
+
+function openSettingsModal(defaultTab = "tab-setup") {
+  activateModalTab(defaultTab);
+  els.settingsModal.hidden = false;
+}
+
+function closeSettingsModal() {
+  els.settingsModal.hidden = true;
+}
+
 // Event Wiring
 function wireEvents() {
+  els.settingsOpenBtn.addEventListener("click", () => openSettingsModal("tab-setup"));
+  els.settingsCloseBtn.addEventListener("click", closeSettingsModal);
+  els.settingsDoneBtn.addEventListener("click", closeSettingsModal);
+  els.openHistoryBtn.addEventListener("click", () => openSettingsModal("tab-history"));
+
+  els.settingsModal.addEventListener("click", (event) => {
+    if (event.target === els.settingsModal) {
+      closeSettingsModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !els.settingsModal.hidden) {
+      closeSettingsModal();
+    }
+  });
+
+  for (const tabBtn of els.modalTabs) {
+    tabBtn.addEventListener("click", () => activateModalTab(tabBtn.dataset.tab));
+  }
+
   els.difficultySelect.addEventListener("change", () => updateFilterState(false));
   els.personaSelect.addEventListener("change", () => updateFilterState(false));
   els.roleSelect.addEventListener("change", () => updateFilterState(false));
@@ -829,9 +882,13 @@ function wireEvents() {
     state.filteredQuestions = pool;
     state.currentIdx = Math.floor(Math.random() * pool.length);
     loadQuestion(pool[state.currentIdx], false);
+    closeSettingsModal();
   });
 
-  els.startMockBtn.addEventListener("click", startMockRound);
+  els.startMockBtn.addEventListener("click", () => {
+    startMockRound();
+    closeSettingsModal();
+  });
   els.restartMockBtn.addEventListener("click", startMockRound);
 
   els.prevQBtn.addEventListener("click", goToPrevQuestion);

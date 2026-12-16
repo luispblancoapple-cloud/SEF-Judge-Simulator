@@ -3,93 +3,239 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Judge Lab | SEFH &amp; ISEF Defense Simulator</title>
+  <title>SEF Judge Simulator</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">J</div>
-      <div>
-        <strong>Judge Lab</strong>
-        <span>SEFH &amp; ISEF Defense Simulator · Strong-Lens Failure Modes</span>
-      </div>
-    </div>
-    <div class="top-actions">
-      <div class="top-note">
-        <span class="live-dot"></span>
-        <span>STEP 9 RUBRIC GROUNDED</span>
-        <span class="divider">•</span>
-        <span id="bank-count-label">36 QUESTIONS</span>
-      </div>
-      <div class="export-group">
-        <button id="export-csv-btn" class="btn-ghost" type="button">Export CSV</button>
-        <button id="export-json-btn" class="btn-ghost" type="button">Export JSON</button>
-      </div>
+    <div class="brand-title">SEF Judge Simulator</div>
+    <div class="topbar-right">
+      <span class="top-chip" id="round-counter">DRILL · 1 / 36</span>
+      <span class="top-chip timer-chip" id="countdown-pill" hidden>01:30</span>
+      <button id="settings-open-btn" class="gear-btn" type="button" aria-label="Open Settings" title="Settings, History &amp; LLM Question Bank">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+          <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84a.484.484 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.27.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="intro">
-      <div>
-        <div class="eyebrow">ISEF / SEFH COMPUTATIONAL ASTROPHYSICS · LIVE ORAL PRACTICE</div>
-        <h1>Defend Your Research Under Judge Grilling</h1>
-        <p>Practice answering realistic Place, Category, and Grand Award judge questions grounded directly in our Step 4–9 pipeline, HSC PDR3 audit, and 15-run bootstrap results.</p>
+  <main class="stage">
+    <!-- Card 1: Prompt -->
+    <section class="green-card prompt-card" aria-label="Judge Prompt">
+      <div class="card-head">
+        <div class="card-label-group">
+          <span class="card-title">Prompt:</span>
+          <div class="subtle-tags">
+            <span class="mini-tag" id="question-id-label">Q01</span>
+            <span class="mini-tag" id="q-diff-badge">Standard</span>
+            <span class="mini-tag" id="q-persona-badge">Generalist</span>
+            <span class="mini-tag" id="q-role-badge">Team</span>
+            <span class="mini-tag topic-hide" id="q-topic-badge" hidden>Topic</span>
+          </div>
+        </div>
+        <div class="card-head-actions">
+          <button id="speak-btn" class="icon-pill-btn" type="button" title="Read Question Aloud">🔊 Read</button>
+          <button id="stop-speak-btn" class="icon-pill-btn" type="button" hidden title="Stop Voice">⏹ Stop</button>
+          <button id="prev-q-btn" class="icon-circle-btn" type="button" aria-label="Previous question" title="Previous Question">‹</button>
+          <button id="next-q-btn" class="icon-circle-btn" type="button" aria-label="Next question" title="Next Question">›</button>
+        </div>
       </div>
-      <div class="legend">
-        <span><i class="dot clean"></i>Grounded in Step 8/9 CSVs</span>
-        <span><i class="dot sim"></i>Speech-to-Text + Rubric Scorer</span>
+
+      <h2 id="question-text" class="prompt-text">Loading question bank…</h2>
+
+      <p class="followup-banner" id="followup-banner" hidden>
+        <strong>Follow-Up:</strong> <span id="followup-banner-note">Probing deeper based on your previous response.</span>
+      </p>
+    </section>
+
+    <!-- Card 2: Response -->
+    <section class="green-card response-card" aria-label="Your Spoken or Typed Response">
+      <div class="card-head">
+        <div class="card-label-group">
+          <span class="card-title">Response:</span>
+          <span class="mic-status-inline" id="mic-support-badge">Checking mic…</span>
+        </div>
+        <div class="card-head-meta">
+          <span class="meta-clock" id="live-word-stats">0 words · ~0s</span>
+          <span class="meta-clock" id="elapsed-clock">00:00</span>
+        </div>
+      </div>
+
+      <textarea
+        id="answer-textarea"
+        class="response-textarea"
+        rows="6"
+        placeholder="Click the microphone in the bottom-right to speak your answer, or type directly here…"
+        aria-label="Defense response transcript"
+      ></textarea>
+
+      <div class="response-foot">
+        <div class="response-left-actions">
+          <button id="submit-answer-btn" class="btn-submit-white" type="button">Submit Response</button>
+          <button id="normalize-now-btn" class="icon-pill-btn" type="button" title="Normalize astrophysics terms">Normalize</button>
+          <button id="clear-answer-btn" class="icon-pill-btn" type="button">Clear</button>
+          <span class="interim-inline" id="interim-box" aria-live="polite"></span>
+        </div>
+
+        <button id="record-btn" class="mic-fab" type="button" aria-label="Start or stop microphone recording" title="Click to record with microphone">
+          <span class="mic-fab-label" id="record-btn-label" hidden>Start Recording</span>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+          </svg>
+        </button>
       </div>
     </section>
 
-    <section class="workspace">
-      <aside class="rail" aria-label="Judge and Session Configuration">
-        <div class="rail-heading">
-          <span>JUDGE &amp; SESSION SETUP</span>
+    <!-- Post-Submission Breakdown (Hidden until response is submitted) -->
+    <article class="breakdown-panel" id="scorecard-panel" hidden>
+      <div class="scorecard-top">
+        <div class="score-hero">
+          <div class="score-circle" id="overall-score-circle">
+            <strong id="overall-score-num">0</strong>
+            <span>/ 100</span>
+          </div>
+          <div>
+            <span class="eyebrow">RESPONSE BREAKDOWN</span>
+            <h2 id="readiness-tier">Category Winner Competitive</h2>
+            <p class="scorecard-subtitle" id="scorecard-subtitle">Graded under Standard SEFH strictness.</p>
+          </div>
+        </div>
+        <div class="pacing-chips" id="pacing-chips"></div>
+      </div>
+
+      <div class="subscore-grid" id="subscore-grid">
+        <div class="subscore-item">
+          <div class="subscore-head"><span>Physical &amp; ML Accuracy</span><strong id="sub-acc-val">0%</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="sub-acc-bar"></div></div>
+        </div>
+        <div class="subscore-item">
+          <div class="subscore-head"><span>Quantitative Evidence</span><strong id="sub-evi-val">0%</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="sub-evi-bar"></div></div>
+        </div>
+        <div class="subscore-item">
+          <div class="subscore-head"><span>Scientific Rigor &amp; Caveats</span><strong id="sub-rig-val">0%</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="sub-rig-bar"></div></div>
+        </div>
+        <div class="subscore-item">
+          <div class="subscore-head"><span>Communication &amp; Pacing</span><strong id="sub-com-val">0%</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="sub-com-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="feedback-columns">
+        <div class="feedback-box good-box">
+          <h4>✓ What You Did Well</h4>
+          <ul id="strengths-list"></ul>
+        </div>
+        <div class="feedback-box gap-box">
+          <h4>⚠ What Was Missing or Weak</h4>
+          <ul id="gaps-list"></ul>
+        </div>
+      </div>
+
+      <div class="followup-card" id="followup-card">
+        <div class="followup-head">
+          <div>
+            <span class="eyebrow">JUDGE FOLLOW-UP CHALLENGE</span>
+            <p id="followup-prompt-text"></p>
+          </div>
+          <button id="answer-followup-btn" class="btn-secondary" type="button">Answer Follow-Up</button>
+        </div>
+      </div>
+
+      <details class="gold-drawer" id="gold-drawer">
+        <summary>Compare with Gold-Standard Defense (~45s Benchmark)</summary>
+        <div class="gold-content">
+          <p class="gold-answer-text" id="gold-answer-text"></p>
+          <div class="gold-anchors" id="gold-anchors-chips"></div>
+        </div>
+      </details>
+
+      <div class="scorecard-actions">
+        <button id="open-history-btn" class="btn-ghost" type="button">View History &amp; Export</button>
+        <button id="retry-question-btn" class="btn-ghost" type="button">Try Again</button>
+        <button id="advance-next-btn" class="btn-primary" type="button">Next Question ›</button>
+      </div>
+    </article>
+
+    <!-- Mock 5-Question Round Summary (Hidden until 5-Q round completes) -->
+    <article class="breakdown-panel" id="mock-summary-panel" hidden>
+      <div class="panel-top">
+        <div>
+          <span class="eyebrow">5-QUESTION MOCK ROUND COMPLETE</span>
+          <h2 id="mock-summary-title">Mock Round Average: 0 / 100</h2>
+        </div>
+        <button id="restart-mock-btn" class="btn-primary" type="button">Run Another 5-Q Round</button>
+      </div>
+      <p class="mock-summary-copy" id="mock-summary-copy"></p>
+      <div class="mock-breakdown-grid" id="mock-breakdown-grid"></div>
+    </article>
+  </main>
+
+  <!-- Settings, History & LLM Bank Modal (Hidden until Gear Icon is clicked) -->
+  <div class="modal-backdrop" id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="bank-count-label">36 QUESTIONS</span>
+          <h2 id="modal-title-heading">Simulator Settings &amp; Tools</h2>
+        </div>
+        <div class="modal-head-right">
           <span class="tiny-tag" id="filtered-count-tag">36 MATCH</span>
+          <button id="settings-close-btn" class="modal-close" type="button" aria-label="Close Settings">✕</button>
         </div>
+      </div>
 
-        <div class="setting-block">
-          <label for="difficulty-select">Question Difficulty</label>
-          <select id="difficulty-select">
-            <option value="all">All Levels (Mixed)</option>
-            <option value="standard">Standard (Place Award)</option>
-            <option value="hard">Hard (Special Award / Category Lead)</option>
-            <option value="adversarial">Adversarial (Grand Award / Finalist)</option>
-          </select>
-        </div>
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-tab="tab-setup" type="button" role="tab">Judge Setup</button>
+        <button class="modal-tab" data-tab="tab-history" type="button" role="tab">History &amp; Export</button>
+        <button class="modal-tab" data-tab="tab-llm" type="button" role="tab">Add Questions (LLM)</button>
+      </div>
 
-        <div class="setting-block">
-          <label for="persona-select">Judge Persona</label>
-          <select id="persona-select">
-            <option value="all">All Personas (Mixed Panel)</option>
-            <option value="generalist">Generalist SEFH Judge</option>
-            <option value="astrophysics">Astrophysics Domain Specialist</option>
-            <option value="ml_cv">ML &amp; Computer Vision Researcher</option>
-            <option value="rigor">Experimental &amp; Statistical Rigor Judge</option>
-          </select>
-        </div>
+      <!-- Tab 1: Judge Setup -->
+      <div class="modal-pane active" id="tab-setup">
+        <div class="setup-grid">
+          <div class="setting-block">
+            <label for="difficulty-select">Question Difficulty</label>
+            <select id="difficulty-select">
+              <option value="all">All Levels (Mixed)</option>
+              <option value="standard">Standard (Place Award)</option>
+              <option value="hard">Hard (Special Award / Category Lead)</option>
+              <option value="adversarial">Adversarial (Grand Award / Finalist)</option>
+            </select>
+          </div>
 
-        <div class="setting-block">
-          <label for="strictness-select">Grading Strictness</label>
-          <select id="strictness-select">
-            <option value="encouraging">Encouraging (Coaching)</option>
-            <option value="standard" selected>Standard SEFH</option>
-            <option value="strict">Strict ISEF Finalist</option>
-          </select>
-        </div>
+          <div class="setting-block">
+            <label for="persona-select">Judge Persona</label>
+            <select id="persona-select">
+              <option value="all">All Personas (Mixed Panel)</option>
+              <option value="generalist">Generalist SEFH Judge</option>
+              <option value="astrophysics">Astrophysics Domain Specialist</option>
+              <option value="ml_cv">ML &amp; Computer Vision Researcher</option>
+              <option value="rigor">Experimental &amp; Statistical Rigor Judge</option>
+            </select>
+          </div>
 
-        <div class="setting-block">
-          <label for="role-select">Speaker / Team Role</label>
-          <select id="role-select">
-            <option value="full_team">Full Team Defense (All Questions)</option>
-            <option value="ishaan">Ishaan Kamat (Lead A)</option>
-            <option value="luis">Luis Blanco (Partner B)</option>
-            <option value="advaith">Advaith Bade (Partner C)</option>
-          </select>
-        </div>
+          <div class="setting-block">
+            <label for="strictness-select">Grading Strictness</label>
+            <select id="strictness-select">
+              <option value="encouraging">Encouraging (Coaching)</option>
+              <option value="standard" selected>Standard SEFH</option>
+              <option value="strict">Strict ISEF Finalist</option>
+            </select>
+          </div>
 
-        <div class="setting-grid-2">
+          <div class="setting-block">
+            <label for="role-select">Speaker / Team Role</label>
+            <select id="role-select">
+              <option value="full_team">Full Team Defense (All Questions)</option>
+              <option value="ishaan">Ishaan Kamat (Lead A)</option>
+              <option value="luis">Luis Blanco (Partner B)</option>
+              <option value="advaith">Advaith Bade (Partner C)</option>
+            </select>
+          </div>
+
           <div class="setting-block">
             <label for="mode-select">Session Mode</label>
             <select id="mode-select">
@@ -97,6 +243,7 @@
               <option value="mock5">5-Q Mock Round</option>
             </select>
           </div>
+
           <div class="setting-block">
             <label for="timer-select">Answer Timer</label>
             <select id="timer-select">
@@ -108,323 +255,127 @@
           </div>
         </div>
 
-        <div class="toggle-row">
+        <div class="toggle-grid">
           <label class="toggle-label" for="tts-toggle">
             <input type="checkbox" id="tts-toggle" checked>
-            <span>Judge Voice (Read Aloud)</span>
+            <span>Judge Voice (Read Questions Aloud)</span>
           </label>
-        </div>
-
-        <div class="toggle-row">
           <label class="toggle-label" for="norm-toggle">
             <input type="checkbox" id="norm-toggle" checked>
             <span>Auto-Normalize Astro Terms</span>
           </label>
         </div>
 
-        <div class="rail-actions">
-          <button id="start-session-btn" class="btn-primary" type="button">Start New Question</button>
+        <div class="modal-actions">
+          <button id="start-session-btn" class="btn-primary" type="button">Random Matching Question</button>
           <button id="start-mock-btn" class="btn-secondary" type="button">Start 5-Q Mock Round</button>
+          <button id="settings-done-btn" class="btn-ghost" type="button">Done</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: History & Export -->
+      <div class="modal-pane" id="tab-history" hidden>
+        <div class="history-header-bar">
+          <div class="export-group">
+            <button id="export-csv-btn" class="btn-secondary" type="button">Export CSV</button>
+            <button id="export-json-btn" class="btn-ghost" type="button">Export JSON</button>
+          </div>
+          <button id="clear-history-btn" class="btn-ghost danger-text" type="button">Clear History</button>
         </div>
 
-        <div class="rail-help">
-          <div class="help-icon">i</div>
-          <p>Runs locally in your browser with zero external API keys. Edit your spoken transcript freely before grading so mic typos never hurt your score.</p>
+        <div class="history-grid">
+          <div class="trend-box">
+            <span class="eyebrow">RECENT SCORE TREND</span>
+            <div id="trend-chart-container" class="trend-chart"></div>
+            <div class="trend-stats" id="trend-stats-line">No graded attempts yet.</div>
+          </div>
+          <div class="weak-box">
+            <span class="eyebrow">PERFORMANCE BY PERSONA</span>
+            <div id="category-breakdown-list" class="category-bars">
+              <p class="muted-small">Complete a question to see persona averages.</p>
+            </div>
+          </div>
         </div>
-      </aside>
 
-      <section class="main-stack">
-        <!-- Question Stage -->
-        <article class="panel question-card">
-          <div class="panel-top">
-            <div class="tag-row" id="question-tags">
-              <span class="pill pill-clean" id="q-diff-badge">STANDARD</span>
-              <span class="pill pill-sim" id="q-persona-badge">GENERALIST</span>
-              <span class="pill pill-neutral" id="q-role-badge">FULL TEAM</span>
-              <span class="pill pill-neutral" id="q-topic-badge">TOPIC</span>
-            </div>
-            <div class="stage-right">
-              <span class="counter" id="round-counter">DRILL MODE</span>
-              <span class="timer-pill" id="countdown-pill" hidden>01:30</span>
-            </div>
+        <div class="recent-log">
+          <span class="eyebrow">RECENT ATTEMPTS LOG</span>
+          <div id="history-table-wrap" class="history-table-wrap">
+            <p class="muted-small">Your graded responses are saved locally in this browser.</p>
           </div>
+        </div>
+      </div>
 
-          <div class="question-body">
-            <span class="eyebrow" id="question-id-label">QUESTION Q01 · ACTIVE PROMPT</span>
-            <h2 id="question-text">Loading question bank…</h2>
-            <p class="followup-banner" id="followup-banner" hidden>
-              <strong>Follow-Up Mode:</strong> <span id="followup-banner-note">Responding directly to the judge's probing follow-up question.</span>
-            </p>
+      <!-- Tab 3: LLM Question Bank Expander -->
+      <div class="modal-pane" id="tab-llm" hidden>
+        <div class="expander-head-row">
+          <p class="muted-small">Generate a grounded prompt for any LLM, paste the JSON back, and practice right away.</p>
+          <span class="tiny-tag" id="custom-count-pill">0 CUSTOM LOADED</span>
+        </div>
+
+        <div class="expander-controls">
+          <div class="setting-block">
+            <label for="gen-diff-select">Difficulty</label>
+            <select id="gen-diff-select">
+              <option value="standard">Standard</option>
+              <option value="hard">Hard</option>
+              <option value="adversarial" selected>Adversarial</option>
+            </select>
           </div>
-
-          <div class="question-controls">
-            <div class="left-controls">
-              <button id="speak-btn" class="btn-ghost" type="button">🔊 Read Question Aloud</button>
-              <button id="stop-speak-btn" class="btn-ghost" type="button" hidden>⏹ Stop Voice</button>
-            </div>
-            <div class="right-controls">
-              <button id="prev-q-btn" class="nav-arrow" type="button" title="Previous matching question">‹</button>
-              <button id="next-q-btn" class="btn-secondary" type="button">Skip / Next Question ›</button>
-            </div>
+          <div class="setting-block">
+            <label for="gen-count-select">Count</label>
+            <select id="gen-count-select">
+              <option value="3" selected>3 Questions</option>
+              <option value="5">5 Questions</option>
+              <option value="6">6 Questions</option>
+            </select>
           </div>
-        </article>
-
-        <!-- Microphone & Answer Transcript Card -->
-        <article class="panel answer-card">
-          <div class="answer-head">
-            <div>
-              <span class="eyebrow">YOUR SPOKEN OR TYPED RESPONSE</span>
-              <h3>Record live via microphone or type/edit directly</h3>
-            </div>
-            <div class="mic-status-group">
-              <span class="mic-badge" id="mic-support-badge">Checking microphone…</span>
-              <span class="elapsed-clock" id="elapsed-clock">00:00</span>
-            </div>
+          <div class="setting-block">
+            <label for="gen-persona-select">Persona</label>
+            <select id="gen-persona-select">
+              <option value="all" selected>Mixed</option>
+              <option value="generalist">Generalist</option>
+              <option value="astrophysics">Astrophysics</option>
+              <option value="ml_cv">ML / CV</option>
+              <option value="rigor">Rigor</option>
+            </select>
           </div>
-
-          <div class="mic-bar">
-            <button id="record-btn" class="btn-record" type="button">
-              <span class="rec-dot" aria-hidden="true"></span>
-              <span id="record-btn-label">Start Recording</span>
-            </button>
-            <button id="normalize-now-btn" class="btn-ghost" type="button" title="Clean up astrophysics terms in transcript">Normalize Terms</button>
-            <button id="clear-answer-btn" class="btn-ghost" type="button">Clear</button>
-            <div class="interim-box" id="interim-box" aria-live="polite">Press Start Recording and speak naturally, or type your defense below.</div>
+          <div class="setting-block">
+            <label for="gen-role-select">Role</label>
+            <select id="gen-role-select">
+              <option value="full_team" selected>Mixed Team</option>
+              <option value="ishaan">Ishaan</option>
+              <option value="luis">Luis</option>
+              <option value="advaith">Advaith</option>
+            </select>
           </div>
+        </div>
 
-          <textarea
-            id="answer-textarea"
-            rows="6"
-            placeholder="Your spoken speech-to-text transcript appears here in real time. You can also type or edit technical terms (e.g., 98.8% recall, 105 test lenses, 80 missing negatives) before submitting..."
-            aria-label="Defense response transcript"
-          ></textarea>
+        <div class="setting-block">
+          <label for="gen-topic-input">Optional Focus Topic</label>
+          <input id="gen-topic-input" type="text" placeholder="e.g., i vs i2 filter split, variance_scale 1.15, SIS vs SIE..." />
+        </div>
 
-          <div class="answer-footer">
-            <div class="pacing-live" id="live-word-stats">0 words · ~0s speaking time</div>
-            <button id="submit-answer-btn" class="btn-primary" type="button">Submit Answer for Grading</button>
+        <div class="expander-actions">
+          <button id="copy-llm-prompt-btn" class="btn-primary" type="button">Copy Grounded LLM Prompt</button>
+          <button id="preview-llm-prompt-btn" class="btn-ghost" type="button">Preview Prompt</button>
+          <span class="muted-small" id="prompt-copy-status"></span>
+        </div>
+
+        <textarea id="llm-prompt-preview" class="mono-textarea" rows="5" readonly hidden></textarea>
+
+        <div class="importer-section">
+          <label for="llm-json-input"><strong>Paste LLM JSON Array &amp; Import</strong></label>
+          <textarea id="llm-json-input" class="mono-textarea" rows="4" placeholder='Paste [ { "id": "Q37", ... } ] here...'></textarea>
+          <div class="expander-actions">
+            <button id="import-json-btn" class="btn-secondary" type="button">Validate &amp; Add to Bank</button>
+            <button id="export-custom-json-btn" class="btn-ghost" type="button">Export Custom JSON</button>
+            <button id="clear-custom-questions-btn" class="btn-ghost danger-text" type="button">Clear Custom</button>
           </div>
-        </article>
-
-        <!-- Judge Scorecard (Hidden until graded) -->
-        <article class="panel scorecard-card" id="scorecard-panel" hidden>
-          <div class="scorecard-top">
-            <div class="score-hero">
-              <div class="score-circle" id="overall-score-circle">
-                <strong id="overall-score-num">0</strong>
-                <span>/ 100</span>
-              </div>
-              <div>
-                <span class="eyebrow">JUDGE EVALUATION SCORECARD</span>
-                <h2 id="readiness-tier">Category Winner Competitive</h2>
-                <p class="scorecard-subtitle" id="scorecard-subtitle">Graded under Standard SEFH strictness.</p>
-              </div>
-            </div>
-            <div class="pacing-chips" id="pacing-chips"></div>
-          </div>
-
-          <div class="subscore-grid" id="subscore-grid">
-            <div class="subscore-item">
-              <div class="subscore-head"><span>Physical &amp; ML Accuracy</span><strong id="sub-acc-val">0%</strong></div>
-              <div class="bar-track"><div class="bar-fill" id="sub-acc-bar"></div></div>
-            </div>
-            <div class="subscore-item">
-              <div class="subscore-head"><span>Quantitative Evidence</span><strong id="sub-evi-val">0%</strong></div>
-              <div class="bar-track"><div class="bar-fill" id="sub-evi-bar"></div></div>
-            </div>
-            <div class="subscore-item">
-              <div class="subscore-head"><span>Scientific Rigor &amp; Caveats</span><strong id="sub-rig-val">0%</strong></div>
-              <div class="bar-track"><div class="bar-fill" id="sub-rig-bar"></div></div>
-            </div>
-            <div class="subscore-item">
-              <div class="subscore-head"><span>Communication &amp; Pacing</span><strong id="sub-com-val">0%</strong></div>
-              <div class="bar-track"><div class="bar-fill" id="sub-com-bar"></div></div>
-            </div>
-          </div>
-
-          <div class="feedback-columns">
-            <div class="feedback-box good-box">
-              <h4>✓ What You Did Well</h4>
-              <ul id="strengths-list"></ul>
-            </div>
-            <div class="feedback-box gap-box">
-              <h4>⚠ What Was Missing or Weak</h4>
-              <ul id="gaps-list"></ul>
-            </div>
-          </div>
-
-          <div class="followup-card" id="followup-card">
-            <div class="followup-head">
-              <div>
-                <span class="eyebrow">JUDGE FOLLOW-UP CHALLENGE</span>
-                <p id="followup-prompt-text"></p>
-              </div>
-              <button id="answer-followup-btn" class="btn-secondary" type="button">Answer Follow-Up Now</button>
-            </div>
-          </div>
-
-          <details class="gold-drawer" id="gold-drawer">
-            <summary>Compare with Gold-Standard Defense (~45s Spoken Benchmark)</summary>
-            <div class="gold-content">
-              <p class="gold-answer-text" id="gold-answer-text"></p>
-              <div class="gold-anchors" id="gold-anchors-chips"></div>
-            </div>
-          </details>
-
-          <div class="scorecard-actions">
-            <button id="retry-question-btn" class="btn-ghost" type="button">Try This Question Again</button>
-            <button id="advance-next-btn" class="btn-primary" type="button">Next Question ›</button>
-          </div>
-        </article>
-
-        <!-- Mock 5-Question Round Summary Banner (Shown after Q5) -->
-        <article class="panel mock-summary-card" id="mock-summary-panel" hidden>
-          <div class="panel-top">
-            <div>
-              <span class="eyebrow">5-QUESTION MOCK ROUND COMPLETE</span>
-              <h2 id="mock-summary-title">Mock Round Average: 0 / 100</h2>
-            </div>
-            <button id="restart-mock-btn" class="btn-primary" type="button">Run Another 5-Q Round</button>
-          </div>
-          <p class="mock-summary-copy" id="mock-summary-copy"></p>
-          <div class="mock-breakdown-grid" id="mock-breakdown-grid"></div>
-        </article>
-
-        <!-- Session History & Progress Tracker -->
-        <article class="panel history-card">
-          <div class="panel-top">
-            <div>
-              <span class="eyebrow">SESSION HISTORY &amp; PROGRESS TRACKER</span>
-              <h3>Score Trend &amp; Weak-Topic Breakdown</h3>
-            </div>
-            <button id="clear-history-btn" class="btn-ghost danger-text" type="button">Clear History</button>
-          </div>
-
-          <div class="history-grid">
-            <div class="trend-box">
-              <span class="eyebrow">RECENT SCORE TREND</span>
-              <div id="trend-chart-container" class="trend-chart"></div>
-              <div class="trend-stats" id="trend-stats-line">No graded attempts yet.</div>
-            </div>
-            <div class="weak-box">
-              <span class="eyebrow">PERFORMANCE BY PERSONA / CATEGORY</span>
-              <div id="category-breakdown-list" class="category-bars">
-                <p class="muted-small">Complete a question to see persona &amp; category averages.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="recent-log">
-            <span class="eyebrow">RECENT ATTEMPTS LOG</span>
-            <div id="history-table-wrap" class="history-table-wrap">
-              <p class="muted-small">Your graded responses are automatically saved locally in this browser.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Expand Question Bank (Ask Any LLM) -->
-        <article class="panel expander-card">
-          <details id="llm-expander-drawer">
-            <summary class="expander-summary">
-              <div>
-                <span class="eyebrow">EXPAND QUESTION BANK · ZERO-KEY LLM WORKFLOW</span>
-                <h3>Ask an LLM to Create More Questions for Any Difficulty</h3>
-              </div>
-              <span class="pill pill-sim" id="custom-count-pill">0 CUSTOM LOADED</span>
-            </summary>
-
-            <div class="expander-body">
-              <p class="muted-small">
-                Generate a fact-grounded prompt pre-loaded with our verified Step 4–9 numbers, paste it into Antigravity, ChatGPT, Claude, or Gemini, and import the JSON back here immediately—or commit permanently using <code>merge_questions.py</code> for your teammates on GitHub Pages.
-              </p>
-
-              <div class="expander-controls">
-                <div class="setting-block">
-                  <label for="gen-diff-select">Target Difficulty</label>
-                  <select id="gen-diff-select">
-                    <option value="standard">Standard (Place Award)</option>
-                    <option value="hard">Hard (Special Award / Category Lead)</option>
-                    <option value="adversarial" selected>Adversarial (Grand Award / Finalist)</option>
-                  </select>
-                </div>
-                <div class="setting-block">
-                  <label for="gen-count-select">Question Count</label>
-                  <select id="gen-count-select">
-                    <option value="3" selected>3 Questions</option>
-                    <option value="5">5 Questions</option>
-                    <option value="6">6 Questions</option>
-                  </select>
-                </div>
-                <div class="setting-block">
-                  <label for="gen-persona-select">Judge Persona</label>
-                  <select id="gen-persona-select">
-                    <option value="all" selected>Mixed Personas</option>
-                    <option value="generalist">Generalist SEFH Judge</option>
-                    <option value="astrophysics">Astrophysics Specialist</option>
-                    <option value="ml_cv">ML &amp; CV Researcher</option>
-                    <option value="rigor">Experimental &amp; Statistical Rigor</option>
-                  </select>
-                </div>
-                <div class="setting-block">
-                  <label for="gen-role-select">Team Role</label>
-                  <select id="gen-role-select">
-                    <option value="full_team" selected>Mixed Team Roles</option>
-                    <option value="ishaan">Ishaan Kamat (Lead A)</option>
-                    <option value="luis">Luis Blanco (Partner B)</option>
-                    <option value="advaith">Advaith Bade (Partner C)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="setting-block">
-                <label for="gen-topic-input">Optional Focus Topic (leave blank for automatic variety)</label>
-                <input
-                  id="gen-topic-input"
-                  type="text"
-                  placeholder="e.g., i vs i2 filter split, variance_scale 1.15, Wilson CI edge cases, SIS vs SIE..."
-                />
-              </div>
-
-              <div class="expander-actions">
-                <button id="copy-llm-prompt-btn" class="btn-primary" type="button">Copy Grounded LLM Prompt</button>
-                <button id="preview-llm-prompt-btn" class="btn-ghost" type="button">Preview Prompt</button>
-                <span class="muted-small" id="prompt-copy-status"></span>
-              </div>
-
-              <textarea
-                id="llm-prompt-preview"
-                class="mono-textarea"
-                rows="6"
-                readonly
-                hidden
-                aria-label="Generated LLM prompt preview"
-              ></textarea>
-
-              <div class="importer-section">
-                <label for="llm-json-input"><strong>Step 2: Paste JSON Array from LLM &amp; Import</strong></label>
-                <textarea
-                  id="llm-json-input"
-                  class="mono-textarea"
-                  rows="5"
-                  placeholder='Paste the JSON array [ { "id": "Q37", ... } ] returned by the LLM here...'
-                ></textarea>
-                <div class="expander-actions">
-                  <button id="import-json-btn" class="btn-secondary" type="button">Validate &amp; Add to Active Bank</button>
-                  <button id="export-custom-json-btn" class="btn-ghost" type="button">Export Custom JSON</button>
-                  <button id="clear-custom-questions-btn" class="btn-ghost danger-text" type="button">Clear Custom Questions</button>
-                </div>
-                <div id="import-status-banner" class="import-status" hidden></div>
-              </div>
-            </div>
-          </details>
-        </article>
-      </section>
-    </section>
-
-    <footer>
-      <span>Judge Lab · SEFH/ISEF Defense Simulator for Strong-Lens Failure Modes</span>
-      <span>Metrics grounded in Step 8 run register &amp; Step 9 summary · Exploratory real-HSC &amp; contrast caveats enforced</span>
-    </footer>
-  </main>
+          <div id="import-status-banner" class="import-status" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>
