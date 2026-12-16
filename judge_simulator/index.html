@@ -266,6 +266,51 @@
           </label>
         </div>
 
+        <div class="voice-config-box">
+          <div class="voice-row">
+            <div class="setting-block">
+              <label for="voice-select">Judge Voice</label>
+              <select id="voice-select">
+                <option value="auto">Auto (Best Natural Voice)</option>
+              </select>
+            </div>
+            <div class="setting-block">
+              <label for="voice-rate-select">Speaking Speed</label>
+              <select id="voice-rate-select">
+                <option value="0.92">Measured (0.92×)</option>
+                <option value="1.0" selected>Natural (1.0×)</option>
+                <option value="1.08">Brisk (1.08×)</option>
+              </select>
+            </div>
+            <div class="setting-block voice-test-wrap">
+              <label>&nbsp;</label>
+              <button id="test-voice-btn" class="btn-secondary" type="button">Test Voice</button>
+            </div>
+          </div>
+          <p class="voice-hint" id="voice-quality-hint">Detecting natural browser voices…</p>
+
+          <details class="voice-api-drawer">
+            <summary>Optional: Studio AI Voice (OpenAI TTS Key)</summary>
+            <div class="voice-row" style="margin-top:10px;">
+              <div class="setting-block">
+                <label for="openai-tts-key">OpenAI API Key (saved locally in browser)</label>
+                <input id="openai-tts-key" type="password" placeholder="sk-… (leave empty for free browser voice)">
+              </div>
+              <div class="setting-block">
+                <label for="openai-tts-voice">Studio Voice</label>
+                <select id="openai-tts-voice">
+                  <option value="onyx">Onyx (Authoritative Judge)</option>
+                  <option value="nova">Nova (Clear &amp; Warm)</option>
+                  <option value="ash">Ash (Measured Researcher)</option>
+                  <option value="coral">Coral (Crisp Academic)</option>
+                  <option value="alloy">Alloy (Balanced Neutral)</option>
+                  <option value="echo">Echo (Calm Conversational)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+        </div>
+
         <div class="modal-actions">
           <button id="start-session-btn" class="btn-primary" type="button">Random Matching Question</button>
           <button id="start-mock-btn" class="btn-secondary" type="button">Start 5-Q Mock Round</button>

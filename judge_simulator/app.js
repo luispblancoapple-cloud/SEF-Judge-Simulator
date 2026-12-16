@@ -10,9 +10,17 @@ import {
   buildQuestionPrompt,
   validateImportedQuestions,
 } from "./llm_prompt_builder.js";
+import {
+  JudgeVoicePlayer,
+  getRankedVoices,
+  hasOnlyLegacyRoboticVoices,
+  pickBestVoice,
+  waitForSpeechVoices,
+} from "./tts_engine.js";
 
 const STORAGE_KEY = "judge_lab_strong_lens_history_v1";
 const CUSTOM_QUESTIONS_KEY = "judge_lab_custom_questions_v1";
+const VOICE_PREFS_KEY = "judge_lab_voice_prefs_v1";
 
 // DOM Elements
 const els = {
@@ -110,6 +118,12 @@ const els = {
   openHistoryBtn: document.getElementById("open-history-btn"),
   modalTabs: Array.from(document.querySelectorAll(".modal-tab")),
   modalPanes: Array.from(document.querySelectorAll(".modal-pane")),
+  voiceSelect: document.getElementById("voice-select"),
+  voiceRateSelect: document.getElementById("voice-rate-select"),
+  testVoiceBtn: document.getElementById("test-voice-btn"),
+  voiceQualityHint: document.getElementById("voice-quality-hint"),
+  openaiTtsKey: document.getElementById("openai-tts-key"),
+  openaiTtsVoice: document.getElementById("openai-tts-voice"),
 };
 
 function loadCustomQuestions() {
@@ -221,30 +235,105 @@ function updateFilterState(preserveId = true) {
   loadQuestion(state.filteredQuestions[0], false);
 }
 
-// Speech Synthesis (Judge Voice)
-function stopSpeaking() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
+// Speech Synthesis & Natural Judge Voice
+const voicePlayer = new JudgeVoicePlayer({
+  onStart: () => {
+    els.stopSpeakBtn.hidden = false;
+  },
+  onEnd: () => {
+    els.stopSpeakBtn.hidden = true;
+  },
+  onError: () => {
+    els.stopSpeakBtn.hidden = true;
+  },
+});
+
+function loadVoicePrefs() {
+  try {
+    const raw = localStorage.getItem(VOICE_PREFS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
   }
-  els.stopSpeakBtn.hidden = true;
+}
+
+function saveVoicePrefs() {
+  try {
+    localStorage.setItem(
+      VOICE_PREFS_KEY,
+      JSON.stringify({
+        voiceUri: els.voiceSelect.value,
+        rate: els.voiceRateSelect.value,
+        openAiKey: els.openaiTtsKey.value.trim(),
+        openAiVoice: els.openaiTtsVoice.value,
+      })
+    );
+  } catch {
+    // Ignore storage errors cleanly
+  }
+}
+
+function updateVoiceQualityHint(rawVoices) {
+  const apiKey = els.openaiTtsKey.value.trim();
+  if (apiKey) {
+    els.voiceQualityHint.className = "voice-hint";
+    els.voiceQualityHint.textContent = `Studio AI voice active (${els.openaiTtsVoice.options[els.openaiTtsVoice.selectedIndex]?.text || els.openaiTtsVoice.value}).`;
+    return;
+  }
+
+  const chosen = pickBestVoice(rawVoices, els.voiceSelect.value);
+  if (!chosen) {
+    els.voiceQualityHint.className = "voice-hint warn";
+    els.voiceQualityHint.textContent =
+      "No browser speech voices detected. Open in Chrome/Edge or paste an optional OpenAI API key below.";
+    return;
+  }
+
+  if (hasOnlyLegacyRoboticVoices(rawVoices)) {
+    els.voiceQualityHint.className = "voice-hint warn";
+    els.voiceQualityHint.textContent = `Active: ${chosen.name} (legacy OS voice). Open in Microsoft Edge for free Online (Natural) voices, Chrome for Google US English, or add an optional OpenAI key below.`;
+  } else {
+    els.voiceQualityHint.className = "voice-hint";
+    els.voiceQualityHint.textContent = `Active voice: ${chosen.name} (${chosen.lang})`;
+  }
+}
+
+async function initVoiceSelector() {
+  const prefs = loadVoicePrefs();
+  if (prefs.rate) els.voiceRateSelect.value = prefs.rate;
+  if (prefs.openAiKey) els.openaiTtsKey.value = prefs.openAiKey;
+  if (prefs.openAiVoice) els.openaiTtsVoice.value = prefs.openAiVoice;
+
+  const voices = await waitForSpeechVoices(1200);
+  const ranked = getRankedVoices(voices);
+  const targetVal = prefs.voiceUri || els.voiceSelect.value || "auto";
+
+  const bestLabel = ranked[0] ? `Auto (${ranked[0].name})` : "Auto (Best Natural Voice)";
+  const optionsHtml = [
+    `<option value="auto">${escapeHtml(bestLabel)}</option>`,
+    ...ranked.map(
+      (v) =>
+        `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`
+    ),
+  ];
+  els.voiceSelect.innerHTML = optionsHtml.join("");
+  if ([...els.voiceSelect.options].some((o) => o.value === targetVal)) {
+    els.voiceSelect.value = targetVal;
+  }
+  updateVoiceQualityHint(voices);
+}
+
+function stopSpeaking() {
+  voicePlayer.stop();
 }
 
 function speakText(text) {
-  if (!("speechSynthesis" in window)) return;
-  stopSpeaking();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.rate = 1.02;
-  utter.pitch = 1.0;
-  utter.onstart = () => {
-    els.stopSpeakBtn.hidden = false;
-  };
-  utter.onend = () => {
-    els.stopSpeakBtn.hidden = true;
-  };
-  utter.onerror = () => {
-    els.stopSpeakBtn.hidden = true;
-  };
-  window.speechSynthesis.speak(utter);
+  voicePlayer.speak(text, {
+    voiceUri: els.voiceSelect.value,
+    rate: Number(els.voiceRateSelect.value || 1.0),
+    openAiKey: els.openaiTtsKey.value,
+    openAiVoice: els.openaiTtsVoice.value,
+  });
 }
 
 // Countdown Timer
@@ -862,6 +951,24 @@ function wireEvents() {
     tabBtn.addEventListener("click", () => activateModalTab(tabBtn.dataset.tab));
   }
 
+  const refreshVoiceSettings = () => {
+    saveVoicePrefs();
+    updateVoiceQualityHint(window.speechSynthesis?.getVoices?.() || []);
+  };
+  els.voiceSelect.addEventListener("change", refreshVoiceSettings);
+  els.voiceRateSelect.addEventListener("change", refreshVoiceSettings);
+  els.openaiTtsKey.addEventListener("input", refreshVoiceSettings);
+  els.openaiTtsVoice.addEventListener("change", refreshVoiceSettings);
+  els.testVoiceBtn.addEventListener("click", () => {
+    speakText(
+      "Why did full randomization recover 98.8 percent recall under 2 times contrast shift when fixed dropped to 0 percent?"
+    );
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.addEventListener?.("voiceschanged", initVoiceSelector);
+  }
+
   els.difficultySelect.addEventListener("change", () => updateFilterState(false));
   els.personaSelect.addEventListener("change", () => updateFilterState(false));
   els.roleSelect.addEventListener("change", () => updateFilterState(false));
@@ -1038,10 +1145,11 @@ function refreshBankCounts() {
 }
 
 // Initialize
-function init() {
+async function init() {
   refreshBankCounts();
   initSpeechRecognition();
   wireEvents();
+  await initVoiceSelector();
   updateFilterState(false);
   renderHistoryDashboard();
 }

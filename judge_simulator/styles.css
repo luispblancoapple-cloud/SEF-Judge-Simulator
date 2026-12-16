@@ -754,9 +754,69 @@ body {
 
 .setting-block select:focus,
 .setting-block input[type="text"]:focus,
+.setting-block input[type="password"]:focus,
 .mono-textarea:focus {
   border-color: var(--forest);
   background: #fff;
+}
+
+.setting-block input[type="password"] {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #fbfcfb;
+  font: 12px 'DM Sans', sans-serif;
+  color: var(--ink);
+  outline: none;
+}
+
+.voice-config-box {
+  background: #f7faf8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.voice-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.voice-test-wrap .btn-secondary {
+  height: 36px;
+  white-space: nowrap;
+}
+
+.voice-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.voice-hint.warn {
+  color: var(--amber-ink);
+}
+
+.voice-api-drawer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+}
+
+.voice-api-drawer summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.voice-api-drawer .voice-row {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .toggle-grid {
