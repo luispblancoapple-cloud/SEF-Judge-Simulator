@@ -16,7 +16,7 @@ import {
   hasOnlyLegacyRoboticVoices,
   pickBestVoice,
   waitForSpeechVoices,
-} from "./tts_engine.js";
+} from "./tts_engine.js?v=20261216b";
 
 const STORAGE_KEY = "judge_lab_strong_lens_history_v1";
 const CUSTOM_QUESTIONS_KEY = "judge_lab_custom_questions_v1";
