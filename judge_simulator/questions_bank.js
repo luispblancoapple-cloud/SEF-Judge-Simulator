@@ -185,14 +185,14 @@ export const QUESTIONS_BANK = [
       { label: "Real negatives vastly outnumber lenses in sky surveys", patterns: ["rare", "outnumber", "false positive", "contamination", "survey"] },
     ],
     quantitative_anchors: [
-      { label: "104 available real HSC test negatives", display: "104 negatives (27 ord, 27 spiral, 26 ring, 24 merger)", patterns: ["104", "27", "26", "24"] },
-      { label: "80 test negatives still missing on disk", display: "80 missing negatives (78 random, 2 merger)", patterns: ["80", "missing", "78"] },
+      { label: "166 available real HSC test negatives", display: "166 negatives (60 random, 27 ord, 27 spiral, 26 ring, 26 merger)", patterns: ["166", "60", "27", "26"] },
+      { label: "18 random_galaxy coordinates uncovered in HSC-I pdr3_wide", display: "18 uncovered random_galaxy offsets (of 184 planned)", patterns: ["18", "uncovered", "missing", "184"] },
     ],
     required_caveats: [
-      { label: "Real-HSC sample is incomplete / exploratory due to 80 missing negatives", patterns: ["incomplete", "exploratory", "80", "missing", "pending"] },
+      { label: "Real-HSC sample remains exploratory due to 18 uncovered offsets and uncalibrated contrast", patterns: ["incomplete", "exploratory", "18", "uncovered", "missing"] },
     ],
     anti_patterns: [],
-    model_answer: "Our real HSC negative sample pairs ordinary galaxies with astrophysical impostors: spiral galaxies whose arms wrap around cores, ring galaxies that resemble Einstein rings, and merging or tidal galaxies with distorted stellar streams. Out of 184 planned test negatives in Batch 2, 104 unique non-development cutouts were available on disk—27 ordinary galaxies, 27 spirals, 26 rings, and 24 mergers—while 80 remain missing, including 78 random galaxies and 2 mergers. Because those 80 are missing, we explicitly classify our real-HSC evaluation as exploratory and incomplete until the full negative sample is locked."
+    model_answer: "Our real HSC negative sample pairs random and ordinary galaxies with astrophysical impostors: spiral galaxies whose arms wrap around cores, ring galaxies that resemble Einstein rings, and merging or tidal galaxies with distorted stellar streams. Out of 184 planned test negatives in Batch 2, 166 unique non-development cutouts are verified on disk—all 27 ordinary galaxies, 27 spirals, 26 rings, 26 mergers, and all 60 HSC-PDR3-covered random galaxies—while 18 random-galaxy spatial offsets fall outside HSC-I pdr3_wide footprint coverage. Because those 18 lack imaging, we keep our real-HSC evaluation labeled exploratory and incomplete."
   },
   {
     id: "Q08",
@@ -232,13 +232,13 @@ export const QUESTIONS_BANK = [
     ],
     quantitative_anchors: [
       { label: "Contrast high: 0.0% (fixed) vs. 98.8% (full randomization)", display: "0.0% vs. 98.8% on contrast_high", patterns: ["0.0", "0%", "98.8"] },
-      { label: "Real HSC recall 3.8%–9.2%; full-rand FPR 9.6% vs. 1.9% fixed", display: "3.8%–9.2% real recall; 9.6% vs. 1.9% FPR", patterns: ["3.8", "9.2", "6.3", "9.6", "1.9"] },
+      { label: "Real HSC recall 3.8%–9.2%; full-rand FPR 9.2% vs. 1.8% fixed", display: "3.8%–9.2% real recall; 9.2% vs. 1.8% FPR", patterns: ["3.8", "9.2", "6.3", "1.8"] },
     ],
     required_caveats: [
-      { label: "Real-HSC evaluation is exploratory/incomplete (80 missing negatives)", patterns: ["exploratory", "incomplete", "80", "missing"] },
+      { label: "Real-HSC evaluation is exploratory/incomplete (18 uncovered offsets)", patterns: ["exploratory", "incomplete", "18", "uncovered"] },
     ],
     anti_patterns: [],
-    model_answer: "Domain randomization is necessary for physical robustness, but not sufficient for real-sky deployment. In controlled synthetic stress tests, full randomization completely rescues high-contrast failures—lifting recall from 0% to 98.8%—and keeps noise-stress false positives down at 0.4% compared to 11.6% without noise randomization. However, on our exploratory real HSC sample of 105 lenses and 104 negatives, recall stays low across all models at 3.8% to 9.2%, and full randomization increases real-negative FPR from 1.9% to 9.6%. So realistic observing randomization must be paired with real-morphology modeling or domain adaptation."
+    model_answer: "Domain randomization is necessary for physical robustness, but not sufficient for real-sky deployment. In controlled synthetic stress tests, full randomization completely rescues high-contrast failures—lifting recall from 0% to 98.8%—and keeps noise-stress false positives down at 0.4% compared to 11.6% without noise randomization. However, on our exploratory real HSC sample of 105 lenses and 166 negatives (with 18 planned random-galaxy coordinates outside HSC-I coverage), recall stays low across all models at 3.8% to 9.2%, and full randomization increases real-negative FPR from 1.8% to 9.2%. So realistic observing randomization must be paired with real-morphology modeling or domain adaptation."
   },
   {
     id: "Q10",
@@ -304,10 +304,10 @@ export const QUESTIONS_BANK = [
       { label: "43 duplicate development cutouts excluded from Batch 2", display: "43 dev duplicates excluded (< 5\" WCS match)", patterns: ["43", "5 arcsec", "5\""] },
     ],
     required_caveats: [
-      { label: "80 Batch 2 test negatives and 8 dev cutouts are missing on disk", patterns: ["80", "missing", "8 dev", "incomplete"] },
+      { label: "18 test offsets and 8 dev cutouts lack HSC-I pdr3_wide footprint coverage", patterns: ["18", "uncovered", "8 dev", "incomplete", "coverage"] },
     ],
     anti_patterns: [],
-    model_answer: "We did not trust filenames or folder labels alone. In Step 9 Phase 3, we computed each FITS cutout's exact sky center using its astropy WCS header rather than raw CRVAL keywords, and cross-matched all workbooks within 5 arcseconds. That verified zero coordinate overlap between the 105 Grade A test lenses and the 45 development lenses. We also caught and excluded 43 duplicate development cutouts sitting inside the Batch 2 negative folder, leaving 104 unique non-development test negatives and logging all 80 missing test negatives in our sample audit table."
+    model_answer: "We did not trust filenames or folder labels alone. In Step 9 Phase 3, we computed each FITS cutout's exact sky center using its astropy WCS header rather than raw CRVAL keywords, and cross-matched all workbooks within 5 arcseconds. That verified zero coordinate overlap between the 105 Grade A test lenses and the 45 development lenses. We also excluded 43 duplicate development cutouts sitting inside Batch 2, leaving 166 unique non-development test negatives and confirming all 18 remaining test offsets plus 8 dev cutouts fall outside HSC-I footprint coverage."
   },
 
   // ================= HARD (SPECIAL AWARD / CATEGORY LEAD) — 12 QUESTIONS =================
@@ -345,21 +345,21 @@ export const QUESTIONS_BANK = [
     question_text: "Your full_randomization model achieved higher recall than fixed on real HSC cutouts (6.3% vs. 3.8%). Does that prove randomization improves real-lens detection?",
     follow_up_prompt: "Why do you refuse to call those recall comparisons 'matched-FPR' in your Step 9 report?",
     required_concepts: [
-      { label: "Empirical FPR also jumped dramatically (~5× higher)", patterns: ["fpr", "false positive", "jump", "increase", "higher", "9.6", "trade-off", "tradeoff"] },
+      { label: "Empirical FPR also jumped dramatically (~5× higher)", patterns: ["fpr", "false positive", "jump", "increase", "higher", "9.2", "trade-off", "tradeoff"] },
       { label: "Cannot compare recall at unequal operating false-positive rates", patterns: ["matched-fpr", "matched fpr", "unequal", "same fpr", "not matched", "lenient"] },
-      { label: "Paired delta recall CI touches zero (borderline p=0.058)", patterns: ["borderline", "not significant", "0.058", "bootstrap", "zero", "marginal"] },
+      { label: "Mean paired ΔRecall is small (+0.025) and seed 33 hits 0.000", patterns: ["borderline", "not significant", "0.025", "bootstrap", "zero", "marginal", "seed 33"] },
     ],
     quantitative_anchors: [
-      { label: "Real HSC full_rand vs. fixed: Recall 6.3% vs. 3.8%, FPR 9.6% vs. 1.9%", display: "Recall 6.3% vs. 3.8%; FPR 9.6% vs. 1.9%", patterns: ["6.3", "3.8", "9.6", "1.9"] },
-      { label: "Paired ΔRecall = +0.025 [0.000, +0.057], ΔFPR = +0.077 [+0.038, +0.125]", display: "ΔRec +0.025 (p=0.058), ΔFPR +0.077 (p<0.001)", patterns: ["0.025", "0.057", "0.058", "0.077", "0.125"] },
+      { label: "Real HSC full_rand vs. fixed: Recall 6.3% vs. 3.8%, FPR 9.2% vs. 1.8%", display: "Recall 6.3% vs. 3.8%; FPR 9.2% vs. 1.8%", patterns: ["6.3", "3.8", "9.2", "1.8"] },
+      { label: "Mean paired ΔRecall = +0.025, mean ΔFPR = +0.074 (seed-11 ΔFPR +0.042 [+0.006, +0.084])", display: "Mean ΔRec +0.025, ΔFPR +0.074", patterns: ["0.025", "0.074", "0.042", "0.084"] },
     ],
     required_caveats: [
-      { label: "Evaluated at frozen validation thresholds; real sample lacks 80 negatives", patterns: ["frozen", "80", "missing", "incomplete", "exploratory"] },
+      { label: "Evaluated at frozen validation thresholds; 18 uncovered offsets remain", patterns: ["frozen", "18", "uncovered", "incomplete", "exploratory"] },
     ],
     anti_patterns: [
       { label: "Must not claim full_randomization clearly won on real HSC or matched FPR", patterns: ["matched fpr", "proved it works on real", "significant recall gain on real"] },
     ],
-    model_answer: "No—claiming a real-lens win from recall alone would be misleading because empirical false-positive rates were not matched. On our exploratory 209-cutout HSC set, full randomization lifted recall from 3.8% to 6.3%—a paired delta of +2.5 percentage points whose 95% bootstrap interval touches zero at [0.000, +0.057] (p = 0.058)—while driving false positives five times higher, from 1.9% to 9.6% (p < 0.001). Because frozen validation thresholds yield very different realized test FPRs across conditions, we report recall and FPR jointly and explicitly flag that these are not matched-FPR comparisons."
+    model_answer: "No—claiming a real-lens win from recall alone would be misleading because empirical false-positive rates were not matched. On our exploratory 271-cutout HSC set (with 18 uncovered random-galaxy offsets remaining), full randomization lifted recall from 3.8% to 6.3%—a mean paired delta of +0.025, with seed 33 showing 0.000 difference—while driving false positives five times higher, from 1.8% to 9.2% (mean ΔFPR = +0.074; seed 11 ΔFPR = +0.042 [0.006, 0.084]). Because frozen validation thresholds yield very different realized test FPRs, we report recall and FPR jointly and flag them as non-matched-FPR."
   },
   {
     id: "Q15",
@@ -379,7 +379,7 @@ export const QUESTIONS_BANK = [
       { label: "10,000 bootstrap iterations (1,000 for AUC/AP)", display: "10,000 iterations (1,000 AUC/AP)", patterns: ["10,000", "10000", "1,000", "1000"] },
     ],
     required_caveats: [
-      { label: "Bootstrap resamples images within a fixed sample; 80 real negatives still missing", patterns: ["finite sample", "270", "80", "missing", "exploratory"] },
+      { label: "Bootstrap resamples images within a fixed sample; 18 uncovered offsets remain", patterns: ["finite sample", "270", "18", "uncovered", "exploratory"] },
     ],
     anti_patterns: [],
     model_answer: "They answer two complementary questions. Standard Wald intervals break down near 0% or 100%, so we use two-sided Wilson 95% intervals for individual Recall and FPR rates—for example, 0 false positives out of 270 negatives still carries an upper bound of 1.4%. To compare two conditions or severity levels on deltas like Recall, FPR, ROC AUC, and AP, we use 10,000-iteration paired bootstrap resampling over matched scene_ids and object_ids. Pairing is key because both models evaluate the exact same scenes, canceling out galaxy-to-galaxy difficulty and producing tight confidence intervals without normality assumptions."
@@ -484,22 +484,22 @@ export const QUESTIONS_BANK = [
     persona: "rigor",
     role: "luis",
     topic: "Real-HSC Hard Negative Subtypes",
-    question_text: "Breaking down your 104 available real-HSC negatives, which subtypes fooled your domain-randomized models most—and did anything surprise you?",
-    follow_up_prompt: "Why do you think without_contrast_randomization jumped all the way to 42% FPR on spirals and 35.6% overall?",
+    question_text: "Breaking down your 166 available real-HSC negatives, which subtypes fooled your domain-randomized models most—and did anything surprise you?",
+    follow_up_prompt: "Why do you think without_contrast_randomization jumped all the way to 42% FPR on spirals and 35.1% overall?",
     required_concepts: [
-      { label: "Full randomization raised FPR across every subtype (ordinary 13.6%, spiral 12.3%, merger 8.3%, ring 3.8%)", patterns: ["ordinary", "spiral", "ring", "merger", "13.6", "12.3", "8.3", "3.8"] },
-      { label: "Unexpectedly, ordinary galaxies had higher FPR than hard rings for full randomization", patterns: ["ordinary", "ring", "surprise", "unexpected", "higher"] },
-      { label: "Ablations lacking noise or contrast spiked to ~29%–36% FPR across subtypes", patterns: ["28.8", "35.6", "42", "ablation", "threshold", "boundary"] },
+      { label: "Full randomization raised FPR across every subtype (ordinary 13.6%, spiral 12.3%, random 8.9%, merger 7.7%, ring 3.8%)", patterns: ["ordinary", "spiral", "ring", "merger", "random", "13.6", "12.3", "8.9", "7.7", "3.8"] },
+      { label: "Unexpectedly, ordinary & random galaxies had higher FPR than hard rings for full randomization", patterns: ["ordinary", "random", "ring", "surprise", "unexpected", "higher"] },
+      { label: "Ablations lacking noise or contrast spiked to ~31%–35% FPR across subtypes", patterns: ["31.1", "35.1", "42", "ablation", "threshold", "boundary"] },
     ],
     quantitative_anchors: [
-      { label: "Full rand FPRs: 13.6% ordinary, 12.3% spiral, 8.3% merger, 3.8% ring", display: "13.6% ord / 12.3% spiral / 8.3% merger / 3.8% ring", patterns: ["13.6", "12.3", "8.3", "3.8"] },
-      { label: "Without-contrast FPR: 35.6% overall (42.0% spirals)", display: "Without-contrast: 35.6% overall (42.0% spiral)", patterns: ["35.6", "42", "41.9"] },
+      { label: "Full rand FPRs: 13.6% ordinary, 12.3% spiral, 8.9% random, 7.7% merger, 3.8% ring", display: "13.6% ord / 12.3% spiral / 8.9% rand / 7.7% merger / 3.8% ring", patterns: ["13.6", "12.3", "8.9", "7.7", "3.8"] },
+      { label: "Without-contrast FPR: 35.1% overall (42.0% spirals)", display: "Without-contrast: 35.1% overall (42.0% spiral)", patterns: ["35.1", "42", "42.0"] },
     ],
     required_caveats: [
-      { label: "78 random galaxies and 2 mergers are still missing; subtype Ns are 24–27", patterns: ["missing", "80", "78", "exploratory", "incomplete", "small"] },
+      { label: "18 random-galaxy offsets fall outside HSC-I footprint coverage", patterns: ["18", "uncovered", "footprint", "exploratory", "incomplete"] },
     ],
     anti_patterns: [],
-    model_answer: "In our exploratory real-HSC audit, full randomization raised FPR across every category relative to fixed: ordinary galaxies jumped from 6.2% to 13.6%, spirals from 1.2% to 12.3%, mergers from 0.0% to 8.3%, and rings from 0.0% to 3.8%. Surprisingly, ordinary real galaxies triggered just as many false positives as spirals—showing that unmodeled real galaxy cores, neighbors, and noise structure look unfamiliar even without spiral arms. Meanwhile, ablating noise or contrast drove real-HSC FPR up to 28.8% and 35.6%, with spirals reaching 42%. Because 78 random galaxies remain missing, these subtype rates stay exploratory."
+    model_answer: "In our exploratory 166-negative HSC audit, full randomization raised FPR across every category relative to fixed: ordinary galaxies jumped from 6.2% to 13.6%, spirals from 1.2% to 12.3%, random galaxies from 1.7% to 8.9%, mergers from 0.0% to 7.7%, and rings from 0.0% to 3.8%. Surprisingly, ordinary and random real galaxies triggered far more false alarms than hard rings—showing unmodeled cores, neighbors, and real sky structure look unfamiliar even without ring arcs. Meanwhile, ablating noise or contrast drove real-HSC FPR up to 31.1% and 35.1% (42.0% on spirals), with 18 uncovered random offsets still excluded as exploratory."
   },
   {
     id: "Q21",
@@ -579,18 +579,18 @@ export const QUESTIONS_BANK = [
     follow_up_prompt: "What concrete next steps would upgrade both components from 'exploratory' to 'locked final conclusions'?",
     required_concepts: [
       { label: "Contrast bounds [0.5, 2.0] weren't calibrated from real lens decompositions", patterns: ["contrast", "uncalibrated", "decompose", "separate", "0.5", "2.0"] },
-      { label: "Real-HSC negative sample is incomplete (80 missing out of 184)", patterns: ["80", "missing", "104", "184", "incomplete", "negative"] },
+      { label: "Real-HSC negative sample is incomplete (18 uncovered spatial offsets out of 184)", patterns: ["18", "uncovered", "166", "184", "incomplete", "coverage"] },
       { label: "Scientific honesty prevents overclaiming beyond verified evidence", patterns: ["honest", "overclaim", "caveat", "transparent", "pending"] },
     ],
     quantitative_anchors: [
-      { label: "105 test lenses vs. 104/184 test negatives (80 missing: 78 random, 2 merger)", display: "105 lenses; 104/184 negatives (80 missing)", patterns: ["105", "104", "184", "80", "78"] },
+      { label: "105 test lenses vs. 166/184 test negatives (18 uncovered offsets)", display: "105 lenses; 166/184 negatives (18 uncovered)", patterns: ["105", "166", "184", "18"] },
       { label: "Exploratory contrast bounds: [0.5, 2.0]", display: "Contrast [0.5, 2.0] flux ratio", patterns: ["0.5", "2.0"] },
     ],
     required_caveats: [
-      { label: "Final survey claims require full 184 negatives and calibrated foreground/arc priors", patterns: ["184", "calibrat", "locked", "recover"] },
+      { label: "Final survey claims require replacing uncovered offsets and calibrating foreground/arc priors", patterns: ["184", "calibrat", "locked", "replace", "coverage"] },
     ],
     anti_patterns: [],
-    model_answer: "Scientific credibility requires reporting exactly what the data support and nothing more. First, our 0.5-to-2.0 foreground-to-arc flux ratio bounds are exploratory because we have not yet decomposed real HSC lenses into separate foreground and arc brightness priors—those bounds test stress sensitivity, not verified HSC population limits. Second, on real HSC cutouts, our Grade A lens audit confirmed all 105 test positives, but 80 of 184 planned test negatives—78 random galaxies and 2 mergers—are still missing on disk. Labeling both exploratory makes clear that recovering those 80 cutouts and calibrating contrast priors are required before locking final survey conclusions."
+    model_answer: "Scientific credibility requires reporting exactly what the data support and nothing more. First, our 0.5-to-2.0 foreground-to-arc flux ratio bounds are exploratory because we have not yet decomposed real HSC lenses into separate foreground and arc brightness priors. Second, on real HSC cutouts, we recovered all 105 test lenses and 166 of 184 planned negatives, while proving the remaining 18 random-galaxy spatial offsets have no HSC-I pdr3_wide footprint coverage on the archive server. Replacing those 18 uncovered coordinates and calibrating contrast priors are required before locking final survey conclusions."
   },
 
   // ================= ADVERSARIAL (GRAND AWARD / FINALIST) — 12 QUESTIONS =================
@@ -600,24 +600,24 @@ export const QUESTIONS_BANK = [
     persona: "ml_cv",
     role: "luis",
     topic: "Catastrophic Real-HSC Domain Gap (3.8%–9.2% Recall)",
-    question_text: "Wait—your real-HSC recall is 3.8% to 9.2%, and ROC AUC is below 0.20 (0.094–0.185)! Doesn't an AUC below 0.50 mean your models actively score non-lenses HIGHER than real lenses?",
+    question_text: "Wait—your real-HSC recall is 3.8% to 9.2%, and ROC AUC is below 0.20 (0.092–0.175)! Doesn't an AUC below 0.50 mean your models actively score non-lenses HIGHER than real lenses?",
     follow_up_prompt: "Physically and statistically, why would a model trained on Lenstronomy scenes score real HSC non-lenses higher than real Grade A lenses?",
     required_concepts: [
-      { label: "Yes—AUC < 0.50 shows inverted ranking on real HSC cutouts", patterns: ["invert", "below 0.5", "higher", "non-lens", "0.09", "0.13", "0.18", "admit"] },
+      { label: "Yes—AUC < 0.50 shows inverted ranking on real HSC cutouts", patterns: ["invert", "below 0.5", "higher", "non-lens", "0.09", "0.12", "0.17", "admit"] },
       { label: "Complex real galaxy morphologies (bright cores, dust, neighbors, spirals) trigger out-of-distribution scores", patterns: ["out-of-distribution", "out of distribution", "ood", "morphology", "neighbor", "spiral", "core", "calibration"] },
       { label: "Synthetic SIS+Sérsic lacks real sky complexity, background sources, and cutout normalization match", patterns: ["sersic", "sis", "synthetic", "domain gap", "background", "normalization", "mean", "std"] },
     ],
     quantitative_anchors: [
-      { label: "Real HSC overall recall 3.8%–9.2%, AUC 0.094–0.185, AP 0.360–0.425", display: "Recall 3.8–9.2%, AUC 0.094–0.185", patterns: ["3.8", "9.2", "0.094", "0.132", "0.185", "0.36", "0.425"] },
-      { label: "Real HSC sample: 105 lenses + 104 available negatives", display: "N=209 (105 lenses + 104 negatives)", patterns: ["105", "104", "209"] },
+      { label: "Real HSC overall recall 3.8%–9.2%, AUC 0.092–0.175, AP 0.266–0.327", display: "Recall 3.8–9.2%, AUC 0.092–0.175, AP 0.266–0.327", patterns: ["3.8", "9.2", "0.092", "0.123", "0.175", "0.266", "0.327"] },
+      { label: "Real HSC sample: 105 lenses + 166 available negatives", display: "N=271 (105 lenses + 166 negatives)", patterns: ["105", "166", "271"] },
     ],
     required_caveats: [
-      { label: "Proves pure synthetic training cannot generalize directly; exploratory N=209 incomplete negative set", patterns: ["exploratory", "incomplete", "80", "adaptation", "fine-tun", "cannot"] },
+      { label: "Proves pure synthetic training cannot generalize directly; exploratory N=271 incomplete negative set", patterns: ["exploratory", "incomplete", "18", "adaptation", "fine-tun", "cannot"] },
     ],
     anti_patterns: [
       { label: "Do not deny that AUC < 0.50 indicates inverted real-HSC ranking", patterns: ["auc is good on real", "high auc on hsc"] },
     ],
-    model_answer: "Yes, you read that right, and it is one of the project's most important negative findings. On our exploratory 209-cutout real HSC sample, recall sits at 3.8% to 9.2% and ROC AUC sits at 0.094 to 0.185—meaning our purely synthetic models rank real HSC non-lenses higher than real Grade A lenses! Why? Because every synthetic scene has a smooth single Sérsic galaxy in empty sky, whereas real HSC cutouts—especially hard-negative spirals, rings, mergers, and bright central galaxies—contain unmodeled structure, neighbors, and brightness scales that push real non-lenses out-of-distribution into high-score regions while real lenses look unfamiliar. It proves pure physics randomization isn't enough without real-galaxy morphology or domain adaptation."
+    model_answer: "Yes, you read that right, and it is one of the project's most important negative findings. On our exploratory 271-cutout real HSC sample (105 lenses plus 166 negatives, with 18 random offsets uncovered), recall sits at 3.8% to 9.2%, ROC AUC sits at 0.092 to 0.175, and AP sits at 0.266 to 0.327—meaning purely synthetic models rank real non-lenses higher than real Grade A lenses! Every synthetic scene has a smooth single Sérsic galaxy in empty sky, whereas real HSC cutouts contain unmodeled cores, neighbors, and brightness scales that push real non-lenses out-of-distribution. It proves pure physics randomization isn't enough without real-galaxy morphology or domain adaptation."
   },
   {
     id: "Q26",
@@ -691,25 +691,25 @@ export const QUESTIONS_BANK = [
     difficulty: "adversarial",
     persona: "rigor",
     role: "advaith",
-    topic: "Missing 80 Negatives Selection Bias",
-    question_text: "You are missing 80 of your 184 real-HSC test negatives—specifically 78 random galaxies and 2 mergers! Doesn't losing 78 ordinary galaxies artificially inflate your reported real-HSC false positive rate?",
-    follow_up_prompt: "Even if all 78 missing random galaxies had 0% false positives, what is the lowest possible overall real-HSC FPR full_randomization could have?",
+    topic: "18 Uncovered Offsets & Random-Galaxy FPR Check",
+    question_text: "18 of your 184 planned real-HSC test negatives had zero HSC-I footprint coverage—plus 8 development coordinates! Even after downloading the other 60 random galaxies, how do we know your high real-HSC FPR isn't a composition artifact?",
+    follow_up_prompt: "Did adding those 60 random galaxies pull full_randomization's FPR back down toward fixed's rate, or did the gap remain?",
     required_concepts: [
-      { label: "Yes—missing 78 easy random galaxies skews the available 104 toward hard negatives", patterns: ["inflate", "bias", "skew", "hard negative", "78", "easier", "proportion"] },
-      { label: "That's exactly why Step 9 labels all real-HSC results exploratory / incomplete", patterns: ["exploratory", "incomplete", "reason", "transparent", "label"] },
-      { label: "Even restricted to ordinary galaxies alone, full_randomization still had 13.6% FPR (vs 6.2% fixed)", patterns: ["13.6", "6.2", "ordinary", "still higher", "subgroup"] },
+      { label: "18 random_spatial_offset coordinates fell outside HSC-I pdr3_wide footprint", patterns: ["18", "spatial", "outside", "footprint", "coverage", "pdr3_wide"] },
+      { label: "Even on the 60 recovered random_galaxy cutouts alone, full_randomization still hit 8.9% FPR vs 1.7% fixed", patterns: ["60", "8.9", "1.7", "random_galaxy", "random galaxies", "still higher"] },
+      { label: "Ordinary galaxies alone also showed 13.6% vs 6.2% FPR, proving the gap is real", patterns: ["13.6", "6.2", "ordinary", "real", "not an artifact"] },
     ],
     quantitative_anchors: [
-      { label: "104 available vs 184 planned (78 missing random_galaxy + 2 missing merger)", display: "104/184 available; 78 random_galaxy missing", patterns: ["104", "184", "80", "78"] },
-      { label: "Full-rand ordinary_galaxy FPR = 13.6% (vs 9.6% overall)", display: "13.6% ordinary FPR; 9.6% overall", patterns: ["13.6", "9.6", "6.2"] },
+      { label: "166 available vs 184 planned (18 uncovered random_galaxy offsets)", display: "166/184 available (18 uncovered)", patterns: ["166", "184", "18"] },
+      { label: "Random-galaxy (N=60) FPR: 8.9% (full_rand) vs 1.7% (fixed); Overall: 9.2% vs 1.8%", display: "Random gal FPR 8.9% vs 1.7%; Overall 9.2% vs 1.8%", patterns: ["8.9", "1.7", "9.2", "1.8", "60"] },
     ],
     required_caveats: [
-      { label: "Final real-survey FPR cannot be claimed until the 80 missing cutouts are downloaded", patterns: ["pending", "recover", "cannot", "final", "locked"] },
+      { label: "Final locked sample still requires replacing the 18 uncovered coordinates", patterns: ["exploratory", "incomplete", "replace", "locked", "18"] },
     ],
     anti_patterns: [
-      { label: "Do not dismiss the 78 missing random galaxies as unimportant", patterns: ["doesn't matter", "unbiased", "fully representative"] },
+      { label: "Do not claim adding 60 random galaxies eliminated the FPR gap", patterns: ["eliminated the gap", "fpr dropped to fixed", "fully representative"] },
     ],
-    model_answer: "Yes, composition bias is a real risk whenever easy negatives are underrepresented—which is why we refuse to present the real-HSC metrics as final. Missing 78 random galaxies out of 184 leaves hard negatives making up 77 of the 104 available test negatives. However, notice two checks in our data: first, even inside the ordinary-galaxy subgroup alone, full randomization hit 13.6% FPR compared to 6.2% for fixed—actually slightly worse than its 9.6% overall rate. Second, even under an optimistic scenario where all 78 missing negatives scored 0% false alarms, full randomization's overall FPR would still be ~5.4%, almost three times higher than fixed."
+    model_answer: "We directly tested that concern by downloading all 60 HSC-PDR3-covered random galaxies and verifying the remaining 18 offsets plus 8 dev offsets fell outside HSC-I pdr3_wide coverage. Adding those 60 random galaxies barely moved the needle: on the 60 random galaxies alone, full randomization hit 8.9% FPR versus 1.7% for fixed—virtually identical to the overall 166-negative FPR of 9.2% versus 1.8% (and ordinary galaxies at 13.6% vs 6.2%). That proves high real-HSC FPR is a genuine sim-to-real issue, though we still keep the sample labeled exploratory and incomplete until those 18 uncovered offsets are replaced."
   },
   {
     id: "Q30",
@@ -779,7 +779,7 @@ export const QUESTIONS_BANK = [
     anti_patterns: [
       { label: "Must not claim full randomization solved real HSC detection", patterns: ["solved real hsc", "works well on real lenses"] },
     ],
-    model_answer: "It corrected the specific physical failure modes we isolated in simulation—and equally importantly, falsified the common assumption that randomizing PSF, noise, and simple contrast alone solves real-survey transfer. In controlled tests, full randomization eliminated the 0% to 98.8% high-contrast collapse and cut noise-stress false positives from 11.6% down to 0.4%. Yet when tested rigorously on 209 real HSC cutouts without tuning on test labels, recall remained 6.3% and FPR rose to 9.6%. That negative real-sky result is scientifically valuable: it proves observing-condition randomization must be combined with realistic galaxy morphologies, SIE mass profiles, and real-sky adaptation."
+    model_answer: "It corrected the specific physical failure modes we isolated in simulation—and equally importantly, falsified the common assumption that randomizing PSF, noise, and simple contrast alone solves real-survey transfer. In controlled tests, full randomization eliminated the 0% to 98.8% high-contrast collapse and cut noise-stress false positives from 11.6% down to 0.4%. Yet when tested rigorously on 271 real HSC cutouts without tuning on test labels, recall remained 6.3% and FPR rose to 9.2%. That negative real-sky result is scientifically valuable: it proves observing-condition randomization must be combined with realistic galaxy morphologies, SIE mass profiles, and real-sky adaptation."
   },
   {
     id: "Q33",
@@ -857,17 +857,17 @@ export const QUESTIONS_BANK = [
     question_text: "If you win here and advance to ISEF—or prepare this for publication—what exact technical steps will you complete next to turn this into a survey-ready lens finder?",
     follow_up_prompt: "In what order would you run those upgrades so you can still attribute causality cleanly?",
     required_concepts: [
-      { label: "1. Recover the 80 missing Batch 2 test negatives to lock real-HSC evaluation", patterns: ["80", "missing", "recover", "batch 2", "184", "lock"] },
+      { label: "1. Replace the 18 uncovered Batch 2 spatial-offset coordinates to lock real-HSC evaluation", patterns: ["18", "uncovered", "replace", "batch 2", "184", "lock"] },
       { label: "2. Measure real foreground-to-arc flux ratios on the 45 dev lenses", patterns: ["45", "calibrat", "contrast", "decompose", "measure", "flux ratio"] },
       { label: "3. Upgrade simulator (SIE + external shear + real HSC galaxy backgrounds) & domain adaptation", patterns: ["sie", "shear", "background", "real galaxy", "domain adaptation", "fine-tun"] },
     ],
     quantitative_anchors: [
-      { label: "80 missing negatives; 45 dev lenses; 105 locked test lenses", display: "80 missing negs, 45 dev lenses, 105 test lenses", patterns: ["80", "45", "105", "184"] },
+      { label: "18 uncovered offsets; 45 dev lenses; 105 locked test lenses", display: "18 uncovered negs, 45 dev lenses, 105 test lenses", patterns: ["18", "45", "105", "184"] },
     ],
     required_caveats: [
       { label: "Keep the 105 test lenses and 184 test negatives strictly untouched until final frozen evaluation", patterns: ["untouched", "frozen", "leakage", "separate"] },
     ],
     anti_patterns: [],
-    model_answer: "We have a strict three-step roadmap that preserves our clean experimental controls. First, recover the 80 missing Batch 2 test negatives—78 random galaxies and 2 mergers—to lock the complete 184-negative, 105-lens real HSC test benchmark without touching it during development. Second, decompose our 45 development Grade A lenses with two-component light fits to replace the exploratory [0.5, 2.0] contrast bounds with measured HSC priors. Third, upgrade Step 4A from circular SIS to elliptical SIE mass plus external shear, inject real HSC galaxy cutouts as realistic non-lens backgrounds, and test domain adaptation against our frozen Step 9 baseline."
+    model_answer: "We have a strict three-step roadmap that preserves our clean experimental controls. First, replace the 18 uncovered Batch 2 spatial-offset coordinates with in-footprint HSC-I cutouts to lock the complete 184-negative, 105-lens real HSC test benchmark without touching it during development. Second, decompose our 45 development Grade A lenses with two-component light fits to replace the exploratory [0.5, 2.0] contrast bounds with measured HSC priors. Third, upgrade Step 4A from circular SIS to elliptical SIE mass plus external shear, inject real HSC galaxy cutouts as realistic non-lens backgrounds, and test domain adaptation against our frozen Step 9 baseline."
   }
 ];

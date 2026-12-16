@@ -15,13 +15,13 @@ Step 9 completes the multi-condition, multi-seed evaluation of deep learning str
 1. **Severe Degradation under High Contrast & Faint Arcs (Exploratory):** Models trained with fixed contrast experience catastrophic failure when foreground lens galaxies outshine lensed arcs (`contrast_high`, flux ratio 2.0x), where `fixed` recall collapses from $0.993 \pm 0.006$ at reference to **$0.000 \pm 0.000$** ($p < 0.0001$). Contrast domain randomization completely rescues detection, maintaining **$0.988 \pm 0.015$** recall.
 2. **Noise Randomization Prevents False Alarm Explosions:** Under elevated background noise ($\sigma = 0.0922\text{ DN/px}$), models trained without noise randomization suffer severe false alarm instability, exhibiting an average FPR of **$0.116 \pm 0.134$** (reaching up to $0.270$ in individual seeds), whereas `full_randomization` suppresses false alarms to **$0.004 \pm 0.004$**.
 3. **Mild Blur Robustness Across Natural PSF Variations:** Across the measured HSC seeing range ($0.942\text{''}$ to $1.157\text{''}$ FWHM), both fixed and randomized models preserve high recall ($>0.975$) and low FPR ($<0.004$), indicating that moderate PSF variations alone do not induce major failure modes in this resolution regime.
-4. **The Reality Gap on Real HSC Cutouts (Exploratory / Incomplete):** All purely synthetic models suffer a profound domain gap when evaluated on real HSC cutouts. Detection recall on 105 confirmed Grade A lenses ranges between $3.8\%$ and $9.2\%$, while false positive rates on real negative galaxy cutouts range from $1.9\%$ to $35.6\%$. Domain randomization alone does not bridge the synthetic-to-real gap without targeted transfer learning or domain adaptation.
+4. **The Reality Gap on Real HSC Cutouts (Exploratory / Incomplete):** All purely synthetic models suffer a profound domain gap when evaluated on real HSC cutouts. Detection recall on 105 confirmed Grade A lenses ranges between $3.8\%$ and $9.2\%$, while false positive rates on `166` real negative galaxy cutouts range from $1.8\%$ (`fixed`) to $35.1\%$ (`without_contrast_randomization`; $0.4\%$ for `without_blur_randomization`). Domain randomization alone does not bridge the synthetic-to-real gap without targeted transfer learning or domain adaptation.
 
 > [!IMPORTANT]
 > **Strict Reporting & Caveat Disclosures:**
 > 1. **No Matched-FPR Conflation:** All recall values are reported strictly at each model's frozen, validation-selected decision threshold. Because empirical test FPRs differ across severity levels and training conditions, recall comparisons must **never** be interpreted as matched-FPR.
 > 2. **Contrast Sweep Status:** The foreground-to-arc flux ratio sweep ($0.5\times$ to $2.0\times$) evaluates exploratory physical stress beyond the baseline HSC noise/PSF distributions.
-> 3. **Real-HSC Test Sample Status:** Labeled **exploratory / incomplete**. While 105 test lenses were fully verified with zero development leakage, exactly 104 unique test negatives were available in `Batch 2/` (80 test negatives remain missing: 78 `random_galaxy` and 2 `hard_negative_merger_tidal`).
+> 3. **Real-HSC Test Sample Status:** Labeled **exploratory / incomplete**. All `105` test lenses, all `79` hard negatives (`27` spirals, `26` rings, `26` mergers/tidal), all `27` ordinary galaxies, and all `60` HSC-PDR3-covered `random_galaxy` cutouts (`166/184` test negatives total) were verified with zero development leakage. The remaining `18` `random_galaxy` test coordinates (and `8` development `random_galaxy` coordinates) have **no HSC-I `pdr3_wide` coverage** in HSC PDR3 (`random_spatial_offset` coordinates outside the footprint).
 
 ---
 
@@ -40,7 +40,7 @@ Step 9 completes the multi-condition, multi-seed evaluation of deep learning str
   * On `contrast_high`: `full_randomization` achieves **$0.988 \pm 0.015$** recall (paired $\Delta\text{Recall} = +0.988$ vs. `fixed`, 95% bootstrap CI: $[+0.976, +0.996]$, $p < 0.0001$).
   * On `noise_stress`: `full_randomization` maintains **$0.999 \pm 0.002$** recall and **$0.004 \pm 0.004$** FPR.
   * On `blur_stress`: `full_randomization` achieves **$0.996 \pm 0.006$** recall vs. $0.991 \pm 0.002$ for `fixed`.
-* **On Real HSC Cutouts:** No. Full domain randomization improves recall only marginally (from $0.038 \pm 0.025$ in `fixed` to $0.063 \pm 0.005$ in `full_randomization`, paired $\Delta\text{Recall} = +0.025$, 95% CI: $[+0.000, +0.057]$), while tripling the empirical false positive rate on real non-lenses from $0.019 \pm 0.017$ to $0.096 \pm 0.035$.
+* **On Real HSC Cutouts:** No. Full domain randomization improves recall only marginally (from $0.038 \pm 0.025$ in `fixed` to $0.063 \pm 0.005$ in `full_randomization`, mean paired $\Delta\text{Recall} = +0.025$), while multiplying the empirical false positive rate on real non-lenses from $0.018 \pm 0.010$ to $0.092 \pm 0.039$.
 
 ### RQ3: Which randomization ingredients contribute most to robustness?
 Through systematic single-factor ablation (`without_blur`, `without_noise`, `without_contrast`):
@@ -51,10 +51,11 @@ Through systematic single-factor ablation (`without_blur`, `without_noise`, `wit
 ### RQ4: Does domain randomization increase false positive rates?
 * **In Controlled Synthetic Regimes:** Domain randomization incurs only a negligible FPR penalty under reference conditions ($0.002 \pm 0.002$ vs. $0.000 \pm 0.000$). Under low contrast ($0.5\times$), full randomization shows a small FPR elevation ($0.031 \pm 0.015$ vs. $0.006 \pm 0.002$).
 * **On Real HSC Cutouts:** Yes, significantly. Because domain-randomized networks learn broader decision boundaries to accommodate synthetic noise and flux variations, they trigger substantially more false alarms on complex astrophysical contaminants:
-  * On Ordinary Galaxies: FPR increases from $6.2\%$ (`fixed`) to $13.6\%$ (`full_randomization`).
-  * On Hard Negative Spirals: FPR increases from $1.2\%$ (`fixed`) to $12.3\%$ (`full_randomization`).
-  * On Hard Negative Mergers/Tidal Structures: FPR increases from $0.0\%$ (`fixed`) to $8.3\%$ (`full_randomization`).
-  * In ablated conditions lacking noise or contrast randomization, real-HSC FPR degrades even further to $28.8\%$ and $35.6\%$.
+  * On Random Galaxies (`N=60`): FPR increases from $1.7\%$ (`fixed`) to $8.9\%$ (`full_randomization`).
+  * On Ordinary Galaxies (`N=27`): FPR increases from $6.2\%$ (`fixed`) to $13.6\%$ (`full_randomization`).
+  * On Hard Negative Spirals (`N=27`): FPR increases from $1.2\%$ (`fixed`) to $12.3\%$ (`full_randomization`).
+  * On Hard Negative Mergers/Tidal Structures (`N=26`): FPR increases from $0.0\%$ (`fixed`) to $7.7\%$ (`full_randomization`).
+  * In ablated conditions lacking noise or contrast randomization, overall real-HSC FPR degrades even further to $31.1\%$ and $35.1\%$.
 
 ---
 
@@ -69,13 +70,13 @@ Through systematic single-factor ablation (`without_blur`, `without_noise`, `wit
 | | `noise_stress` (0.092 DN) | 0.989 ± 0.006 | [0.967, 0.997] | 0.000 ± 0.000 | [0.000, 0.014] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | | `contrast_low` (0.5x) | 0.994 ± 0.002 | [0.974, 0.999] | 0.006 ± 0.002 | [0.001, 0.024] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | | `contrast_high` (2.0x) | **0.000 ± 0.000** | [0.000, 0.014] | 0.000 ± 0.000 | [0.000, 0.014] | 0.960 ± 0.018 | 0.975 ± 0.010 |
-| | `overall_real_hsc` | 0.038 ± 0.025 | [0.015, 0.094] | 0.019 ± 0.017 | [0.005, 0.067] | 0.094 ± 0.020 | 0.360 ± 0.006 |
+| | `overall_real_hsc` | 0.038 ± 0.025 | [0.015, 0.094] | 0.018 ± 0.010 | [0.006, 0.052] | 0.092 ± 0.019 | 0.266 ± 0.009 |
 | **`full_randomization`** | `reference` | 1.000 ± 0.000 | [0.986, 1.000] | 0.002 ± 0.002 | [0.000, 0.017] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | | `blur_stress` (1.157") | 0.996 ± 0.006 | [0.979, 0.999] | 0.001 ± 0.002 | [0.000, 0.015] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | | `noise_stress` (0.092 DN) | 0.999 ± 0.002 | [0.983, 1.000] | 0.004 ± 0.004 | [0.001, 0.021] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | | `contrast_low` (0.5x) | 1.000 ± 0.000 | [0.986, 1.000] | 0.031 ± 0.015 | [0.016, 0.059] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | | `contrast_high` (2.0x) | **0.988 ± 0.015** | [0.965, 0.996] | 0.000 ± 0.000 | [0.000, 0.014] | 1.000 ± 0.000 | 1.000 ± 0.000 |
-| | `overall_real_hsc` | 0.063 ± 0.005 | [0.031, 0.125] | 0.096 ± 0.035 | [0.053, 0.168] | 0.132 ± 0.014 | 0.381 ± 0.006 |
+| | `overall_real_hsc` | 0.063 ± 0.005 | [0.031, 0.127] | 0.092 ± 0.039 | [0.057, 0.146] | 0.123 ± 0.013 | 0.287 ± 0.013 |
 | **`without_blur`** | `blur_stress` (1.157") | 0.989 ± 0.010 | [0.967, 0.997] | 0.000 ± 0.000 | [0.000, 0.014] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | **`without_noise`** | `noise_stress` (0.092 DN) | 1.000 ± 0.000 | [0.986, 1.000] | **0.116 ± 0.134** | [0.083, 0.159] | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | **`without_contrast`** | `contrast_high` (2.0x) | **0.225 ± 0.020** | [0.179, 0.278] | 0.000 ± 0.000 | [0.000, 0.014] | 0.970 ± 0.023 | 0.981 ± 0.014 |
@@ -90,7 +91,7 @@ Through systematic single-factor ablation (`without_blur`, `without_noise`, `wit
 | `fixed` | `full_randomization` | `blur_stress` | $+0.005$ $[+0.000, +0.011]$ | $0.046$ | $+0.001$ $[+0.000, +0.004]$ | $0.317$ |
 | `fixed` | `full_randomization` | `noise_stress` | $+0.010$ $[+0.000, +0.024]$ | $0.016$ | $+0.004$ $[+0.000, +0.010]$ | $0.046$ |
 | `fixed` | `full_randomization` | `contrast_high` | **$+0.988$ $[+0.976, +0.996]$** | $<0.0001$ | $0.000$ $[0.000, 0.000]$ | $1.000$ |
-| `fixed` | `full_randomization` | `overall_real_hsc` | $+0.025$ $[+0.000, +0.057]$ | $0.058$ | $+0.077$ $[+0.038, +0.125]$ | $<0.001$ |
+| `fixed` | `full_randomization` | `overall_real_hsc` (seed 11) | $+0.038$ $[+0.010, +0.076]$ | — | $+0.042$ $[+0.006, +0.084]$ | — |
 | `full_rand` | `without_contrast` | `contrast_high` | **$-0.763$ $[-0.793, -0.733]$** | $<0.0001$ | $0.000$ $[0.000, 0.000]$ | $1.000$ |
 | `full_rand` | `without_noise` | `noise_stress` | $+0.001$ $[+0.000, +0.003]$ | $0.317$ | **$+0.112$ $[+0.078, +0.152]$** | $<0.0001$ |
 | `full_rand` | `without_blur` | `blur_stress` | $-0.007$ $[-0.015, -0.001]$ | $0.032$ | $-0.001$ $[-0.004, +0.000]$ | $0.317$ |
@@ -99,18 +100,18 @@ Through systematic single-factor ablation (`without_blur`, `without_noise`, `wit
 
 ## 3. Real-HSC Sample Reconciliation & Audit
 
-* **Audit Registry:** `outputs/step9/step9_hsc_sample_audit.csv` (425 total rows).
+* **Audit Registry:** `outputs/step9/step9_hsc_sample_audit.csv` (540 total rows across all streams).
 * **Positives (Lenses):**
-  * Grade A Lens Workbook: 150 rows (45 development cutouts + 105 proposed test cutouts).
+  * Grade A Lens Workbook: 151 rows (`45` development cutouts + `1` excluded + `105` proposed test cutouts).
   * Disk Cutouts: Exactly 155 FITS files in `Grade A Lenses/`.
   * Leakage Check: Verified via sky coordinates against the 45 development cutouts. **Zero cross-split overlap/leakage detected** ($0$ common systems).
-  * Evaluation Positive Sample: **105 Grade A lens cutouts** ($78$ in `i`-band, $27$ in `i2`-band).
+  * Evaluation Positive Sample: **105 Grade A lens cutouts** ($49$ in `i`-band, $56$ in `i2`-band).
 * **Negatives (Non-Lenses):**
-  * Batch 2 Workbook: 194 rows (10 duplicate development cutouts + 184 proposed test cutouts).
-  * Batch 2 Disk Cutouts: Exactly 147 FITS files.
-  * Reconciled Test Negatives: Exactly **104 unique non-development negative cutouts** evaluated ($66$ ordinary galaxies, $17$ spiral galaxies, $11$ ring galaxies, $10$ merger/tidal structures).
-  * Missing Negatives: Exactly **80 proposed test cutouts are missing from disk** ($78$ `random_galaxy`, $2$ `hard_negative_merger_tidal`).
-* **Evaluation Status:** Labeled **exploratory / incomplete**. The current 209-cutout sample provides upper-bound false-alarm diagnostics on structured contaminants (spirals, rings, mergers) but lacks the statistical power of the planned 184-negative test split.
+  * Batch 2 Workbook: 262 rows (`78` development cutouts + `184` proposed test cutouts).
+  * Batch 2 Disk Cutouts: 209 FITS files (including `2` `hard_negative_merger_tidal` cutouts recovered from `arch-261028-011321` and `60` `random_galaxy` cutouts downloaded directly from HSC PDR3 `pdr3_wide`).
+  * Reconciled Test Negatives: Exactly **166 unique non-development negative cutouts** evaluated ($60$ random galaxies, $27$ ordinary galaxies, $27$ spiral galaxies, $26$ ring galaxies, $26$ merger/tidal structures).
+  * Uncovered Coordinates: Exactly **18 proposed `random_galaxy` test coordinates** (and `8` development `random_galaxy` coordinates) returned empty `[]` from HSC PDR3 `HSC-I` (`random_spatial_offset` coordinates outside `pdr3_wide` coverage; logged in `hsc_pdr3_uncovered_18_test_negatives.txt`).
+* **Evaluation Status:** Labeled **exploratory / incomplete**. The current 271-cutout sample (`105` lenses + `166` negatives) covers 100% of hard-negative impostors (spirals, rings, mergers), 100% of ordinary galaxies, and 100% of all HSC-PDR3-imaged `random_galaxy` coordinates (`60/60`), leaving only the `18` uncovered spatial-offset coordinates unretrievable in `pdr3_wide`.
 
 ---
 
@@ -127,9 +128,10 @@ All deliverables have been created and verified on disk under `outputs/step9/`:
 3. **Inference Predictions:**
    * `outputs/step9/predictions/`: 135 prediction CSVs ($120$ synthetic sweeps + $15$ real-HSC evaluations).
 4. **Metrics & Statistical Analyses:**
-   * [`step9_long_metrics.csv`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/step9_long_metrics.csv): 500 rows covering all 15 checkpoints, 5 condition aggregates (mean $\pm$ SD), 13 synthetic variants, and real-HSC subgroups with Wilson 95% CIs.
+   * [`step9_long_metrics.csv`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/step9_long_metrics.csv): 525 rows covering all 15 checkpoints, 5 condition aggregates (mean $\pm$ SD), 13 synthetic variants, and real-HSC subgroups with Wilson 95% CIs.
    * [`step9_paired_changes.csv`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/step9_paired_changes.csv): 474 rows of paired bootstrap comparisons (10,000 iterations) with 95% empirical CIs and $p$-values.
-   * [`step9_hsc_sample_audit.csv`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/step9_hsc_sample_audit.csv): 425 rows reconciling workbooks, disk files, deduplication, and cross-split leakage checks.
+   * [`step9_hsc_sample_audit.csv`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/step9_hsc_sample_audit.csv): 540 rows reconciling workbooks, disk files, deduplication, and cross-split leakage checks.
+   * [`hsc_pdr3_uncovered_18_test_negatives.txt`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/hsc_pdr3_uncovered_18_test_negatives.txt) & [`hsc_pdr3_missing_8_dev_cutouts_coords.txt`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/hsc_pdr3_missing_8_dev_cutouts_coords.txt): Exact coordinates verified as having zero HSC-I `pdr3_wide` coverage.
    * [`step9_hsc_exploratory_metrics.csv`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/step9_hsc_exploratory_metrics.csv): Detailed exploratory performance by negative subtype and filter.
 5. **Publication-Quality Figures:**
    * [`fig1_blur_severity_response.png`](file:///C:/Users/LPBla/Downloads/strong-lens-failure-modes-main/strong-lens-failure-modes-main/outputs/step9/figures/fig1_blur_severity_response.png): Recall & FPR vs. PSF FWHM across 5 blur levels.

@@ -23,9 +23,9 @@ VERIFIED STEP 9 RESULTS & CAVEATS:
 - Blur 5-pt sweep (0.942", 0.992", 1.049", 1.095", 1.157" FWHM): Mild effect; all 5 conditions keep recall >= 97.7% and FPR <= 0.4%.
 - Noise 5-pt sweep (0.052, 0.058, 0.065, 0.069, 0.092 DN/px): Under noise_stress (0.092), without_noise_randomization stays 100% recall but FPR jumps to 11.6% ± 13.4% mean (seed 11 = 26.7%, seed 22 = 1.1%, seed 33 = 7.0%), vs. full_randomization FPR = 0.4% ± 0.4%.
 - Contrast 5-pt exploratory sweep (0.5, 0.707, 1.0, 1.414, 2.0): Fixed drops to 58.9% recall at 1.414x and 0.0% at 2.0x (yet keeps 0.960 ROC AUC / 0.975 AP because probabilities drop below ~0.997–0.999 cutoff). Full_randomization maintains 98.8% recall at 2.0x (paired ΔRecall +0.988, p < 0.0001). Without_contrast drops to 22.5% at 2.0x (paired ΔRecall -0.763 vs full_rand, p < 0.0001). At contrast_low (0.5x), full_rand FPR is 3.1% vs fixed 0.6%.
-- Real-HSC Exploratory Audit (N=209 cutouts): 105 confirmed Grade A test lenses (49 i-band, 56 i2-band; 0 overlap with 45 dev lenses via <5" WCS center check) + 104 unique non-dev test negatives (27 ordinary, 27 spiral, 26 ring, 24 merger/tidal; 43 duplicate dev cutouts excluded from Batch 2). 80 planned test negatives are MISSING (78 random_galaxy, 2 hard_negative_merger_tidal) and 8 dev random_galaxy cutouts are missing from the 123-row dev manifest.
-- Real-HSC Exploratory Scores: Recall 3.8% (fixed), 6.3% (full_rand), 6.0% (without_blur), 9.2% (without_noise), 7.9% (without_contrast); ROC AUC 0.094–0.185 (below 0.50); Real-HSC FPR: 1.9% (fixed) vs 9.6% (full_rand: 13.6% ord, 12.3% spiral, 8.3% merger, 3.8% ring) vs 28.8% (without_noise) vs 35.6% (without_contrast, 42.0% spiral).
-- Statistics: Two-sided 95% Wilson CIs + 10,000-iteration paired bootstrap on matched scene_id/object_id (1,000 for AUC/AP; 474 rows). NEVER describe recall comparisons as matched-FPR when empirical FPRs differ. ALWAYS label contrast bounds exploratory and real-HSC results exploratory/incomplete.`;
+- Real-HSC Exploratory Audit (N=271 cutouts): 105 confirmed Grade A test lenses (49 i-band, 56 i2-band; 0 overlap with 45 dev lenses via <5" WCS center check) + 166 unique non-dev test negatives (60 random_galaxy, 27 ordinary_galaxy, 27 spiral, 26 ring, 26 merger/tidal; 43 duplicate dev cutouts excluded from Batch 2). Remaining 18 random_galaxy test coordinates (and 8 dev random_galaxy coordinates) were generated via random_spatial_offset and have zero HSC-I pdr3_wide footprint coverage in HSC PDR3.
+- Real-HSC Exploratory Scores: Recall 3.8% (fixed), 6.3% (full_rand), 6.0% (without_blur), 9.2% (without_noise), 7.9% (without_contrast); ROC AUC 0.092–0.175 (below 0.50); AP 0.266–0.327; Real-HSC FPR: 1.8% (fixed) vs 9.2% (full_rand: 8.9% random_galaxy, 13.6% ordinary, 12.3% spiral, 7.7% merger, 3.8% ring) vs 0.4% (without_blur) vs 31.1% (without_noise) vs 35.1% (without_contrast, 42.0% spiral).
+- Statistics: Two-sided 95% Wilson CIs + 10,000-iteration paired bootstrap on matched scene_id/object_id (1,000 for AUC/AP; 525 long-metric rows, 474 paired rows). NEVER describe recall comparisons as matched-FPR when empirical FPRs differ. ALWAYS label contrast bounds exploratory and real-HSC results exploratory/incomplete.`;
 
 const DIFFICULTY_GUIDANCE = {
   standard:
@@ -33,7 +33,7 @@ const DIFFICULTY_GUIDANCE = {
   hard:
     "Hard (Special Award / Category Lead): Probe 5-condition leave-one-out ablation logic, validation <=5% FPR threshold selection & threshold-transfer failure (0% recall vs 0.960 ROC AUC), seed-to-seed variance (26.7% seed-11 FPR), Wilson 95% CIs, 10,000x paired bootstrap deltas, and i vs i2 filter split.",
   adversarial:
-    "Adversarial (Grand Award / Finalist): Grill hard on the catastrophic synthetic-to-real domain gap (3.8%-9.2% recall, <0.20 AUC), unapplied FITS variance_scale (~1.15), SIS vs SIE lens mass limitations, global vs per-cutout normalization, selection bias from the 80 missing negatives, and exploratory [0.5, 2.0] contrast bounds.",
+    "Adversarial (Grand Award / Finalist): Grill hard on the catastrophic synthetic-to-real domain gap (3.8%-9.2% recall, <0.20 AUC), unapplied FITS variance_scale (~1.15), SIS vs SIE lens mass limitations, global vs per-cutout normalization, the 18 uncovered HSC-I coordinates, and exploratory [0.5, 2.0] contrast bounds.",
 };
 
 /**
