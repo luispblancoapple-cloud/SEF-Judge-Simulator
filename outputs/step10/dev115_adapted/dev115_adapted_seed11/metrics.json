@@ -1,0 +1,15 @@
+{
+  "condition": "dev115_adapted",
+  "seed": 11,
+  "n_dev_train": 92,
+  "n_dev_val": 23,
+  "best_epoch": 5,
+  "best_val_loss": 0.2831048920750618,
+  "temperature": 0.72580885887146,
+  "selected_threshold": 0.5645796060562134,
+  "target_validation_fpr": 0.03,
+  "dev_val_roc_auc": 0.9920634920634921,
+  "mixed_val_recall": 0.9078947368421053,
+  "mixed_val_fpr": 0.024691358024691357,
+  "elapsed_seconds": 148.3
+}

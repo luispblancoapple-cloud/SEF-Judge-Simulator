@@ -1,0 +1,51 @@
+{
+  "arm": "dev115_5fold_tta",
+  "arch": "resnet18",
+  "pretrained": true,
+  "n_real_total": 115,
+  "n_real_pos": 45,
+  "n_real_neg": 70,
+  "n_folds": 5,
+  "temperature": 0.6918954849243164,
+  "threshold_fpr025": 0.5153009295463562,
+  "threshold_fpr050": 0.18844592571258545,
+  "oof_roc_auc": 0.9841269841269841,
+  "oof_ap": 0.9868432985454262,
+  "oof_recall_fpr025": 0.9555555555555556,
+  "oof_fpr_fpr025": 0.014285714285714285,
+  "oof_recall_fpr050": 0.9777777777777777,
+  "oof_fpr_fpr050": 0.04285714285714286,
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 1,
+      "n_val": 23,
+      "fold_tta_auc": 0.9920634920634921
+    },
+    {
+      "fold": 2,
+      "best_epoch": 7,
+      "n_val": 23,
+      "fold_tta_auc": 1.0
+    },
+    {
+      "fold": 3,
+      "best_epoch": 3,
+      "n_val": 23,
+      "fold_tta_auc": 1.0
+    },
+    {
+      "fold": 4,
+      "best_epoch": 2,
+      "n_val": 23,
+      "fold_tta_auc": 1.0
+    },
+    {
+      "fold": 5,
+      "best_epoch": 1,
+      "n_val": 23,
+      "fold_tta_auc": 0.9126984126984128
+    }
+  ],
+  "elapsed_seconds": 580.7
+}

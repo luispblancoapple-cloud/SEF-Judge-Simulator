@@ -1,0 +1,14 @@
+{
+  "condition": "full_randomization",
+  "seed": 22,
+  "best_epoch": 10,
+  "best_val_loss": 0.0870646983385086,
+  "temperature": 0.6543297171592712,
+  "selected_threshold": 0.7763711810112,
+  "selected_threshold_fpr05": 0.46116432547569275,
+  "target_validation_fpr": 0.02,
+  "validation_roc_auc": 0.9972796784628958,
+  "validation_recall_at_threshold": 0.9603960396039604,
+  "validation_fpr_at_threshold": 0.01485148514851485,
+  "elapsed_seconds": 219.3
+}

@@ -1,0 +1,51 @@
+{
+  "arm": "dev_expanded_5fold_tta",
+  "arch": "resnet18",
+  "pretrained": true,
+  "n_real_total": 1027,
+  "n_real_pos": 457,
+  "n_real_neg": 570,
+  "n_folds": 5,
+  "temperature": 1.0401358604431152,
+  "threshold_fpr025": 0.8704246878623962,
+  "threshold_fpr050": 0.7984461784362793,
+  "oof_roc_auc": 0.930957042496833,
+  "oof_ap": 0.9201143503629101,
+  "oof_recall_fpr025": 0.562363238512035,
+  "oof_fpr_fpr025": 0.02456140350877193,
+  "oof_recall_fpr050": 0.6345733041575492,
+  "oof_fpr_fpr050": 0.04912280701754386,
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 8,
+      "n_val": 206,
+      "fold_tta_auc": 0.9482265446224256
+    },
+    {
+      "fold": 2,
+      "best_epoch": 9,
+      "n_val": 206,
+      "fold_tta_auc": 0.952517162471396
+    },
+    {
+      "fold": 3,
+      "best_epoch": 4,
+      "n_val": 205,
+      "fold_tta_auc": 0.9151725467514942
+    },
+    {
+      "fold": 4,
+      "best_epoch": 7,
+      "n_val": 205,
+      "fold_tta_auc": 0.9240408714092926
+    },
+    {
+      "fold": 5,
+      "best_epoch": 4,
+      "n_val": 205,
+      "fold_tta_auc": 0.9158473105841527
+    }
+  ],
+  "elapsed_seconds": 1015.0
+}

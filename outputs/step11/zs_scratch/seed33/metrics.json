@@ -1,0 +1,13 @@
+{
+  "arm": "zero_shot",
+  "arch": "resnet18",
+  "pretrained": false,
+  "seed": 33,
+  "best_epoch": 10,
+  "temperature": 0.9621909260749817,
+  "threshold_fpr025": 0.7867493629455566,
+  "threshold_fpr050": 0.7320417761802673,
+  "val_roc_auc": 0.8479560827369866,
+  "val_recall_fpr025": 0.4801980198019802,
+  "elapsed_seconds": 231.6
+}
