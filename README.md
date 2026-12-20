@@ -32,7 +32,7 @@ Then open `http://127.0.0.1:8767`. For remote team access over HTTPS (enabling C
 
 To generate the provisional Step 6 dataset, see the instructions at the top of `step6_generate_datasets.py`. Large generated images and HSC FITS/PSF files are shared as downloadable GitHub Release assets, not committed to the code history.
 
-See [docs/step7_protocol.md](docs/step7_protocol.md) for the frozen Step 7 settings, [docs/step7_run_summary.md](docs/step7_run_summary.md) for the seed-11 verification run, and [outputs/step8/README.md](outputs/step8/README.md) with the [15-run register](outputs/step8/run_register.csv). Run training/evaluation with `step_7c_training-evaluation.py`; generated data, checkpoints, and downloaded release archives are ignored by Git.
+See [docs/step7_protocol.md](docs/step7_protocol.md) for the frozen Step 7 settings, [docs/step7_run_summary.md](docs/step7_run_summary.md) for the seed-11 verification run, [outputs/step8/README.md](outputs/step8/README.md) with the [15-run register](outputs/step8/run_register.csv), [outputs/STEP10_STEP11_TEAM_SUMMARY.md](outputs/STEP10_STEP11_TEAM_SUMMARY.md) for Step 9–11 results, and [docs/step10_step11_data_release.md](docs/step10_step11_data_release.md) for Drive dataset links, SHA-256 checksums, FITS file lists, and setup instructions. Run training/evaluation with `step_7c_training-evaluation.py`, `step10_train_and_eval.py`, or `step11_benchmark.py`.
 
 ## Repository map
 
