@@ -1,0 +1,51 @@
+{
+  "arm": "dev_exp_pureA_v2_5fold_tta",
+  "arch": "resnet18",
+  "pretrained": true,
+  "n_real_total": 772,
+  "n_real_pos": 204,
+  "n_real_neg": 568,
+  "n_folds": 5,
+  "temperature": 0.8797522783279419,
+  "threshold_fpr025": 0.674982488155365,
+  "threshold_fpr050": 0.47669917345046997,
+  "oof_roc_auc": 0.9624585749792874,
+  "oof_ap": 0.9173220046734808,
+  "oof_recall_fpr025": 0.7647058823529411,
+  "oof_fpr_fpr025": 0.02464788732394366,
+  "oof_recall_fpr050": 0.8333333333333334,
+  "oof_fpr_fpr050": 0.04929577464788732,
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 4,
+      "n_val": 155,
+      "fold_tta_auc": 0.9552845528455285
+    },
+    {
+      "fold": 2,
+      "best_epoch": 6,
+      "n_val": 155,
+      "fold_tta_auc": 0.951219512195122
+    },
+    {
+      "fold": 3,
+      "best_epoch": 7,
+      "n_val": 155,
+      "fold_tta_auc": 0.9732563115104835
+    },
+    {
+      "fold": 4,
+      "best_epoch": 6,
+      "n_val": 154,
+      "fold_tta_auc": 0.9633067127131447
+    },
+    {
+      "fold": 5,
+      "best_epoch": 10,
+      "n_val": 153,
+      "fold_tta_auc": 0.9630530973451328
+    }
+  ],
+  "elapsed_seconds": 1489.6
+}

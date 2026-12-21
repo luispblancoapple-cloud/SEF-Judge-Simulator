@@ -1,0 +1,48 @@
+{
+  "arm": "dev_bal_pureA_v3_5fold_tta",
+  "n_real_total": 416,
+  "n_real_pos": 204,
+  "n_real_neg": 212,
+  "n_folds": 5,
+  "temperature": 0.856541633605957,
+  "threshold_fpr025_curated": 0.6067826747894287,
+  "threshold_fpr025_all": 0.9322011470794678,
+  "threshold_primary": 0.6067826747894287,
+  "oof_all_roc_auc": 0.9427487976322605,
+  "oof_curated_roc_auc": 0.9946031746031746,
+  "oof_curated_recall_at_2p5": 0.8666666666666667,
+  "oof_all_recall_at_2p5": 0.5245098039215687,
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 7,
+      "n_val": 84,
+      "fold_tta_auc": 0.8791832104367555
+    },
+    {
+      "fold": 2,
+      "best_epoch": 7,
+      "n_val": 84,
+      "fold_tta_auc": 0.9381735677821895
+    },
+    {
+      "fold": 3,
+      "best_epoch": 5,
+      "n_val": 83,
+      "fold_tta_auc": 0.9599303135888502
+    },
+    {
+      "fold": 4,
+      "best_epoch": 8,
+      "n_val": 83,
+      "fold_tta_auc": 0.9518002322880372
+    },
+    {
+      "fold": 5,
+      "best_epoch": 8,
+      "n_val": 82,
+      "fold_tta_auc": 0.9672619047619048
+    }
+  ],
+  "elapsed_seconds": 777.4
+}

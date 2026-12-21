@@ -1,0 +1,11 @@
+{
+  "arm": "zs_v3_pretrained",
+  "seed": 11,
+  "best_epoch": 11,
+  "temperature": 0.9236443042755127,
+  "threshold_fpr025": 0.7337380647659302,
+  "threshold_fpr050": 0.6737556457519531,
+  "val_roc_auc": 0.8576610136261151,
+  "val_recall_fpr025": 0.504950495049505,
+  "elapsed_seconds": 207.9
+}
