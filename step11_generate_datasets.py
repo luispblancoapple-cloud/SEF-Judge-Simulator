@@ -236,7 +236,8 @@ def _make_sie_pair(
             "label": 1,
             "category": "lens",
             "foreground": foreground,
-            "feature": lensed_arc + clutter_l,
+            "feature": lensed_arc,
+            "clutter": clutter_l,
             "scene_parameters": {**renderer_params, "lens_magnitude": lens_magnitude},
         },
         {
@@ -245,7 +246,8 @@ def _make_sie_pair(
             "label": 0,
             "category": group["negative_category"],
             "foreground": neg_foreground,
-            "feature": nonlens_feature + clutter_n,
+            "feature": nonlens_feature,
+            "clutter": clutter_n,
             "scene_parameters": {"nonlens_morphology": group["negative_category"]},
         },
     ]

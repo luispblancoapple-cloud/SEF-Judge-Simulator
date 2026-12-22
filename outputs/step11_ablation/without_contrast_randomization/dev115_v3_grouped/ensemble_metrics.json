@@ -1,0 +1,51 @@
+{
+  "condition": "without_contrast_randomization",
+  "arm": "dev115_v3_grouped",
+  "n_real": 115,
+  "n_groups": 114,
+  "temperature": 0.5693200826644897,
+  "threshold_fpr025_curated": 0.6670246720314026,
+  "threshold_primary": 0.6670246720314026,
+  "grouped_oof_all_auc": 0.9958730158730159,
+  "grouped_oof_curated_auc": 0.9958730158730159,
+  "grouped_oof_curated_recall_at_2p5": 1.0,
+  "grouped_oof_curated_fpr_at_2p5": 0.014285714285714285,
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 1,
+      "n_val": 23,
+      "n_groups_val": 22,
+      "fold_tta_auc": 1.0
+    },
+    {
+      "fold": 2,
+      "best_epoch": 3,
+      "n_val": 23,
+      "n_groups_val": 23,
+      "fold_tta_auc": 0.975
+    },
+    {
+      "fold": 3,
+      "best_epoch": 5,
+      "n_val": 23,
+      "n_groups_val": 23,
+      "fold_tta_auc": 1.0
+    },
+    {
+      "fold": 4,
+      "best_epoch": 2,
+      "n_val": 23,
+      "n_groups_val": 23,
+      "fold_tta_auc": 1.0
+    },
+    {
+      "fold": 5,
+      "best_epoch": 8,
+      "n_val": 23,
+      "n_groups_val": 23,
+      "fold_tta_auc": 1.0
+    }
+  ],
+  "elapsed_seconds": 516.0
+}

@@ -1,0 +1,11 @@
+{
+  "condition": "without_blur_randomization",
+  "arm": "zs_without_blur_randomization",
+  "seed": 33,
+  "best_epoch": 8,
+  "temperature": 0.7871840596199036,
+  "threshold_fpr025": 0.760201096534729,
+  "val_roc_auc": 0.9860797960984218,
+  "val_recall_fpr025": 0.8811881188118812,
+  "elapsed_seconds": 176.9
+}

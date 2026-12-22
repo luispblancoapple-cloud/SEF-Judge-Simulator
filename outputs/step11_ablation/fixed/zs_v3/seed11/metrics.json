@@ -1,0 +1,11 @@
+{
+  "condition": "fixed",
+  "arm": "zs_fixed",
+  "seed": 11,
+  "best_epoch": 9,
+  "temperature": 1.167582392692566,
+  "threshold_fpr025": 0.47371795773506165,
+  "val_roc_auc": 0.9468679541221449,
+  "val_recall_fpr025": 0.8811881188118812,
+  "elapsed_seconds": 160.8
+}

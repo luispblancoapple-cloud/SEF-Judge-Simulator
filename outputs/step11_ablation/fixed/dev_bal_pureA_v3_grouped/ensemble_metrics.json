@@ -1,0 +1,51 @@
+{
+  "condition": "fixed",
+  "arm": "dev_bal_pureA_v3_grouped",
+  "n_real": 416,
+  "n_groups": 370,
+  "temperature": 0.8599606156349182,
+  "threshold_fpr025_curated": 0.1334945261478424,
+  "threshold_primary": 0.4,
+  "grouped_oof_all_auc": 0.9570615982241953,
+  "grouped_oof_curated_auc": 0.998095238095238,
+  "grouped_oof_curated_recall_at_2p5": 0.9777777777777777,
+  "grouped_oof_curated_fpr_at_2p5": 0.014285714285714285,
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 9,
+      "n_val": 83,
+      "n_groups_val": 73,
+      "fold_tta_auc": 0.9587688734030198
+    },
+    {
+      "fold": 2,
+      "best_epoch": 10,
+      "n_val": 83,
+      "n_groups_val": 74,
+      "fold_tta_auc": 0.9545454545454545
+    },
+    {
+      "fold": 3,
+      "best_epoch": 10,
+      "n_val": 83,
+      "n_groups_val": 74,
+      "fold_tta_auc": 0.9662004662004663
+    },
+    {
+      "fold": 4,
+      "best_epoch": 10,
+      "n_val": 83,
+      "n_groups_val": 74,
+      "fold_tta_auc": 0.9529616724738675
+    },
+    {
+      "fold": 5,
+      "best_epoch": 7,
+      "n_val": 84,
+      "n_groups_val": 75,
+      "fold_tta_auc": 0.9552154195011338
+    }
+  ],
+  "elapsed_seconds": 728.3
+}

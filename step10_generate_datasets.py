@@ -25,6 +25,7 @@ import numpy as np
 from step10_preprocessing import measure_dev_lens_magnitude_bounds
 from step_4a_psf_control import render_lenstronomy_sis_scene
 from step_4b_noise_control import observe_simulated_scene
+from step_4c_contrast_control import apply_contrast_control
 from step_5c_contrast_sampler import sample_flux_ratio
 from step6_generate_datasets import (
     DEFAULT_SEED,
@@ -149,7 +150,8 @@ def _make_calibrated_pair(
             "label": 1,
             "category": "lens",
             "foreground": foreground,
-            "feature": lensed_arc + clutter_l,
+            "feature": lensed_arc,
+            "clutter": clutter_l,
             "scene_parameters": {**renderer_params, "lens_magnitude": lens_magnitude},
         },
         {
@@ -158,10 +160,30 @@ def _make_calibrated_pair(
             "label": 0,
             "category": group["negative_category"],
             "foreground": neg_foreground,
-            "feature": nonlens_feature + clutter_n,
+            "feature": nonlens_feature,
+            "clutter": clutter_n,
             "scene_parameters": {"nonlens_morphology": group["negative_category"]},
         },
     ]
+
+
+def apply_calibrated_contrast_and_clutter(member: dict, ratio: float) -> tuple[np.ndarray, dict]:
+    """Preserve calibrated foreground brightness, scale arc/feature to ratio, then add clutter."""
+    fg_sum = float(member["foreground"].sum())
+    feature_sum = float(member["feature"].sum())
+    desired_feature = fg_sum / float(ratio)
+    combined_core, meta = apply_contrast_control(
+        member["foreground"],
+        member["feature"],
+        foreground_scale=1.0,
+        arc_scale=desired_feature / max(feature_sum, 1e-12),
+    )
+    clutter = member.get("clutter")
+    if clutter is not None:
+        combined = combined_core + np.asarray(clutter, dtype=np.float64)
+    else:
+        combined = combined_core
+    return combined, meta
 
 
 def _choose_step10_settings(
@@ -199,7 +221,7 @@ def _observe_step10_member(
     variance_scale: float,
     seed: int,
 ) -> dict:
-    scene, _ = _contrast_scene(member, settings["contrast_ratio"])
+    scene, _ = apply_calibrated_contrast_and_clutter(member, settings["contrast_ratio"])
     psf = settings["psf"]
     noise = observation["noise_cache"][settings["noise_row"]]
     noise_seed = _stable_seed(seed, member["scene_id"], settings["noise_row"], "step10-noise")
