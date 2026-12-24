@@ -133,7 +133,6 @@
 | without_noise_randomization | dev_bal_pureA_v3_grouped | 0.8090 | 0.2086 | 0.8942 | 0.8648 |
 | without_contrast_randomization | zs_v3 | 0.2161 | 0.2483 | 0.4188 | 0.3761 |
 | without_contrast_randomization | dev115_v3_grouped | 0.8894 | 0.4603 | 0.8178 | 0.7311 |
-| without_contrast_randomization | dev_bal_pureA_v3_grouped | 0.5382 | 0.1987 | 0.7123 | 0.7353 |
 | without_contrast_randomization | dev_bal_pureA_v3_grouped | 0.8241 | 0.1987 | 0.9130 | 0.8943 |
 
 ## 6. Blind Confirmation Sub-Catalog & Negative-Brightness Diagnostic Breakdown (Zero-Retraining Audit)
