@@ -1,6 +1,6 @@
 /**
- * Grounded SEFH / ISEF Judge Question Bank (36 Questions)
- * Every metric, file convention, and caveat matches Steps 4–9 outputs.
+ * Grounded SEFH / ISEF Judge Question Bank (42 Questions)
+ * Every metric, file convention, and caveat matches Steps 4–11 outputs.
  */
 
 export const DIFFICULTY_OPTIONS = {
@@ -869,5 +869,145 @@ export const QUESTIONS_BANK = [
     ],
     anti_patterns: [],
     model_answer: "We have a strict three-step roadmap that preserves our clean experimental controls. First, replace the 18 uncovered Batch 2 spatial-offset coordinates with in-footprint HSC-I cutouts to lock the complete 184-negative, 105-lens real HSC test benchmark without touching it during development. Second, decompose our 45 development Grade A lenses with two-component light fits to replace the exploratory [0.5, 2.0] contrast bounds with measured HSC priors. Third, upgrade Step 4A from circular SIS to elliptical SIE mass plus external shear, inject real HSC galaxy cutouts as realistic non-lens backgrounds, and test domain adaptation against our frozen Step 9 baseline."
+  },
+  // ================= STEP 10–11 ADAPTATION, BUG FIX & BLIND AUDIT — 6 QUESTIONS =================
+  {
+    id: "Q37",
+    difficulty: "standard",
+    persona: "ml_cv",
+    role: "luis",
+    topic: "Step 10–11 Arcsinh & Subtraction Adaptation",
+    question_text: "Your Step 9 domain-randomized models scored only 3.8% to 9.2% recall on real HSC cutouts. What exact preprocessing and training changes in Steps 10 and 11 lifted real-HSC recall up to 95.2% without leaking the test set?",
+    follow_up_prompt: "Why wasn't changing the image normalization alone enough—why did you also need `Dev-115` and `Dev-Bal Pure-A` adaptation?",
+    required_concepts: [
+      { label: "Quality bitmask filtering (NO_DATA) and radial/elliptical PSF-blended central galaxy subtraction", patterns: ["no_data", "bitmask", "subtract", "radial", "elliptical", "psf-blended"] },
+      { label: "Per-cutout arcsinh scaling and multi-channel DoG / gradient representation (v2/v3)", patterns: ["arcsinh", "dog", "difference-of-gaussians", "difference of gaussians", "multi-channel", "v2", "v3"] },
+      { label: "Real-sky adaptation (Dev-115 / Dev-Bal Pure-A) with ±4 px shift & Mixup while keeping test cutouts disjoint", patterns: ["dev-115", "dev115", "dev-bal", "mixup", "shift", "disjoint", "holdout", "held-out"] },
+    ],
+    quantitative_anchors: [
+      { label: "95.2% real-HSC recall at 0.60% FPR (0.9978 AUC) for Dev-115 vs 88.6% / 1.20% FPR (0.9950 AUC) for Dev-Bal Pure-A", display: "95.2% recall, 0.60% FPR, 0.9978 AUC (N=271)", patterns: ["95.2", "0.952", "0.9978", "0.60", "0.9950", "88.6"] },
+      { label: "Step 9 baseline real-HSC recall was only 3.8%–9.2%", display: "3.8%–9.2% Step 9 baseline", patterns: ["3.8", "9.2"] },
+    ],
+    required_caveats: [
+      { label: "N=271 shares HSC depth/selection with Dev-115, requiring an untouched blind external test", patterns: ["blind", "untouched", "selection", "external", "n=551", "750", "same survey", "shared depth"] },
+    ],
+    anti_patterns: [
+      { label: "Must not claim real test cutouts were included in Dev-115 or Dev-Bal training", patterns: ["trained on the 271", "trained on n=271", "used batch 2 in training"] },
+    ],
+    model_answer: "In Steps 10 and 11, we first added bitmask NO_DATA filtering, elliptical PSF-blended central galaxy subtraction, and per-cutout arcsinh plus Difference-of-Gaussians channels to strip dynamic-range mismatch. Next, while keeping the N=271 evaluation set strictly disjoint, we adapted models using Dev-115 and Dev-Bal Pure-A real cutouts with ±4 pixel shifts and Mixup. On N=271 HSC cutouts, that lifted recall from the 3.8% to 9.2% Step 9 baseline to 95.2% at 0.60% FPR and 0.9978 ROC AUC on Dev-115—though because N=271 shares survey selection with Dev-115, we still required an untouched blind external test."
+  },
+  {
+    id: "Q38",
+    difficulty: "hard",
+    persona: "rigor",
+    role: "advaith",
+    topic: "Fixing the _contrast_scene Clutter Bug",
+    question_text: "During verification, you found a brightness-coupling bug in `_contrast_scene`. What was the bug, how did it distort the ablation, and how did you verify the post-fix dataset?",
+    follow_up_prompt: "Why couldn't you keep the Step 11 pre-fix checkpoints after repairing `_contrast_scene`?",
+    required_concepts: [
+      { label: "_contrast_scene rescaled central galaxy flux against everything in the scene including neighbor galaxies and foreground stars", patterns: ["everything", "neighbor", "star", "clutter", "central galaxy", "rescaled", "multiple"] },
+      { label: "Dimming a lone galaxy had no effect and edge stars brightened the center", patterns: ["dimming", "edge star", "faint", "coupled", "non-lens", "broken"] },
+      { label: "Fixed by computing lens-to-arc contrast only on galaxy + arc before adding neighbors and stars", patterns: ["before adding", "only", "galaxy and arc", "galaxy + arc", "separate", "calibrate", "scale the arc"] },
+    ],
+    quantitative_anchors: [
+      { label: "Post-fix sie_contrast_5x recall: zs_v3 70.9% (full) vs 55.7% (no contrast); Dev-Bal 82.8% vs 69.0%", display: "zs_v3 70.9% vs 55.7%; Dev-Bal 82.8% vs 69.0%", patterns: ["70.9", "0.709", "55.7", "0.557", "82.8", "0.828", "69.0", "0.690"] },
+    ],
+    required_caveats: [
+      { label: "Regenerated the entire SIE ablation dataset and retrained all 65 models from scratch rather than mixing pre-fix and post-fix scores", patterns: ["regenerate", "retrain", "65", "scratch", "never mix", "replaced"] },
+    ],
+    anti_patterns: [
+      { label: "Must not claim the bug only affected visualization or left metrics unchanged", patterns: ["only visual", "didn't change the metrics", "no effect on scores"] },
+    ],
+    model_answer: "Our `_contrast_scene` helper accidentally set the central galaxy's brightness relative to everything else in the stamp—meaning background neighbors and edge stars artificially inflated the central galaxy and erased faint-galaxy non-lenses. We fixed it by applying contrast only between the central galaxy and lensed arc before adding any field clutter, and locking galaxy magnitudes before scaling arcs in Steps 10 and 11. Because that changed training physics, we regenerated the entire SIE ablation dataset and retrained all 65 models from scratch. Post-fix on `sie_contrast_5x`, removing contrast randomization dropped recall from 70.9% to 55.7% zero-shot and from 82.8% to 69.0% on Dev-Bal Pure-A."
+  },
+  {
+    id: "Q39",
+    difficulty: "hard",
+    persona: "ml_cv",
+    role: "ishaan",
+    topic: "Spatial Grouped CV & Post-Fix Ablation",
+    question_text: "How did your Step 11 ablation differ experimentally from Step 8/9, and why did `without_noise_randomization` stabilize while `without_contrast_randomization` remained critical?",
+    follow_up_prompt: "If contrast randomization helps controlled SIE suites, why did `fixed` slightly match or edge out `full_randomization` on blind Grade B AUC?",
+    required_concepts: [
+      { label: "5-fold spatial grouped CV clustering cutouts within 120 arcsec (2 arcmin) to stop neighbor leakage", patterns: ["120", "grouped", "spatial", "2 arcmin", "cluster", "leakage", "oof"] },
+      { label: "Per-cutout arcsinh and radial subtraction absorbed synthetic noise variance scaling", patterns: ["arcsinh", "radial", "absorb", "invariant", "stabilize", "normalized"] },
+      { label: "Contrast randomization remained essential at 5x stress while noise stress dropped to minor FPR", patterns: ["contrast", "essential", "critical", "noise_stress", "fpr"] },
+    ],
+    quantitative_anchors: [
+      { label: "65 ablation models across 5 conditions (370 Dev-Bal / 114 Dev-115 spatial groups)", display: "65 models; 370 / 114 groups; 120\" clustering", patterns: ["65", "370", "114", "120"] },
+      { label: "without_noise zs_v3 sie_noise_stress FPR 1.97% vs Dev-Bal sie_contrast_5x 82.76% vs 68.97%", display: "1.97% noise FPR vs 82.76% / 68.97% contrast", patterns: ["1.97", "0.0197", "82.76", "0.8276", "68.97", "0.6897"] },
+    ],
+    required_caveats: [
+      { label: "In real blind HSC cutouts, `fixed` slightly outperformed `full_randomization` on AUC (0.7102 vs 0.7065 confirmed; 0.9228 vs 0.8957 Grade B)", patterns: ["0.7102", "0.9228", "fixed", "blind", "real", "outperformed"] },
+    ],
+    anti_patterns: [],
+    model_answer: "First, Step 11 replaced simple sample splits with 5-fold grouped cross-validation clustering real cutouts by 120 arcseconds—yielding 114 Dev-115 groups, 370 Dev-Bal Pure-A groups, and 65 models total across five conditions. Second, after fixing the pipeline, per-cutout arcsinh and radial subtraction made the classifier largely noise-invariant: `without_noise_randomization` held just 1.97% FPR under noise stress zero-shot. Conversely, removing contrast randomization still crushed `sie_contrast_5x` recall from 82.76% to 68.97% on Dev-Bal Pure-A. Still, we report honestly that on untouched blind HSC cutouts, `fixed` reached 0.7102 confirmed AUC and 0.9228 Grade B AUC versus 0.7065 and 0.8957 for `full_randomization`."
+  },
+  {
+    id: "Q40",
+    difficulty: "adversarial",
+    persona: "rigor",
+    role: "advaith",
+    topic: "Blind HSC Drop Breakdown (0.998 to 0.707)",
+    question_text: "Your Dev-Bal Pure-A model scored 0.9950 ROC AUC on `N=271` HSC cutouts—then plummeted to 0.7065 on your untouched blind confirmed set (`N=551`). Doesn't that prove you overfit HSC PDR3?",
+    follow_up_prompt: "Show me the exact physics separating the failed sub-catalogs from the strong ones without retraining.",
+    required_concepts: [
+      { label: "Zero-retraining diagnostic shows distribution shift in negative brightness and sub-catalog depth/scale, not memorization", patterns: ["distribution", "brightness", "depth", "scale", "zero-retraining", "sub-catalog", "shift"] },
+      { label: "238 blind SDSS galaxy negatives are >30x brighter centrally than Dev-115 or Batch 2 negatives", patterns: ["sdss", "238", "bright", "central", "negative"] },
+      { label: "Ultra-faint/compact S4TM and CFHTLS pulls down high AUC on HSC-resolved DESI, Quasars, and SuGOHI spec-z", patterns: ["s4tm", "cfhtls", "desi", "quasar", "sugohi"] },
+    ],
+    quantitative_anchors: [
+      { label: "SDSS neg cpeak 5.18 DN vs Dev-115 0.16 DN; SDSS FPR 65.1% (Dev-115) / 27.3% (Dev-Bal) vs 0.0% HSC offset FPR", display: "5.18 vs 0.16 DN; 65.1%→27.3% SDSS FPR; 0.0% HSC offset", patterns: ["5.18", "0.16", "65.1", "27.3", "0.0%"] },
+      { label: "DESI 0.956, Quasar 0.883, SuGOHI spec-z 0.844 AUC vs S4TM 0.229 & CFHTLS 0.500", display: "0.956 DESI / 0.883 Quasar / 0.844 SuGOHI vs 0.229 S4TM", patterns: ["0.956", "0.883", "0.844", "0.229", "0.500"] },
+    ],
+    required_caveats: [
+      { label: "Do not cherry-pick sub-catalogs or tune on blind data; treat N=551 strictly as diagnostic out-of-domain stress", patterns: ["cherry", "do not tune", "never tune", "untouched", "out-of-domain", "diagnostic"] },
+    ],
+    anti_patterns: [],
+    model_answer: "Our zero-retraining blind breakdown shows this is domain distribution shift, not overfitting. First, on negatives, Dev-115 and Batch 2 negatives had median central peaks of 0.16 and 0.18 DN, whereas the 238 new blind SDSS negatives averaged 5.18 DN—triggering a 65.1% FPR in Dev-115 and 27.3% in Dev-Bal Pure-A, while HSC offset negatives stayed at 0.0% FPR. Second, on positives, Dev-Bal Pure-A actually scored 0.956 AUC on DESI, 0.883 on Lensed Quasars, and 0.844 on spectroscopic SuGOHI. The 0.7065 aggregate AUC came mainly from ultra-faint 0.40 DN S4TM cutouts at 0.229 AUC and CFHTLS at 0.500 AUC. We never cherry-pick or tune on that blind set."
+  },
+  {
+    id: "Q41",
+    difficulty: "adversarial",
+    persona: "astrophysics",
+    role: "luis",
+    topic: "Bright-Galaxy False Positives vs Dev-Bal",
+    question_text: "Why did non-lens SDSS field galaxies cause a massive 65.1% false-positive rate in `Dev-115`, and why is even `Dev-Bal Pure-A`'s 27.3% FPR still too high for a real telescope pipeline?",
+    follow_up_prompt: "At a typical survey rate of roughly 1 lens per 1,000+ bright galaxies, what purity problem would 27.3% FPR create?",
+    required_concepts: [
+      { label: "Dev-115 only had 70 mostly blank-sky negatives (0.16 DN), creating a bright-core shortcut", patterns: ["70", "blank", "shortcut", "offset", "0.16", "bright-core", "bright center"] },
+      { label: "Dev-Bal Pure-A balanced real galaxy negatives without hard-negative-class leakage, cutting SDSS FPR cleanly", patterns: ["dev-bal", "balanced", "cut", "half", "370"] },
+      { label: "Real HSC wide surveys contain millions of bright non-lens galaxies so even 27% FPR floods human vetting with false alarms", patterns: ["million", "flood", "purity", "false alarm", "hard negative", "too high"] },
+    ],
+    quantitative_anchors: [
+      { label: "Dev-115 negs 0.16 DN (N=70) vs Dev-115 lenses 13.06 DN vs SDSS negs 5.18 DN (N=238)", display: "0.16 DN vs 13.06 DN lens vs 5.18 DN SDSS", patterns: ["0.16", "13.06", "5.18", "238"] },
+      { label: "65.1% Dev-115 FPR vs 27.3% Dev-Bal (18.5% fixed) on SDSS negs; 0.0% on 64 HSC offsets", display: "65.1%→27.3% (18.5% fixed); 0.0% HSC offset", patterns: ["65.1", "27.3", "18.5", "0.0%"] },
+    ],
+    required_caveats: [
+      { label: "Future training requires diverse bright non-lens galaxy negatives inside the training split before claiming survey readiness", patterns: ["not survey", "too high", "bright non-lens", "add bright", "training split", "hard negative"] },
+    ],
+    anti_patterns: [],
+    model_answer: "In Dev-115, only 70 real negatives were mostly off-target sky patches with 0.16 DN central peaks compared to 13.06 DN for lenses—so the network partly learned a shortcut equating any bright galaxy core with a lens. When tested against 238 centered SDSS galaxies at 5.18 DN median, Dev-115 fired 65.1% false positives. Training Dev-Bal Pure-A with balanced real negatives cut SDSS FPR by over half to 27.3%—and 18.5% under fixed—while preserving 0.0% FPR on the 64 HSC offset negatives. Even 27.3% is still far too high for million-galaxy survey purity, proving we must inject bright non-lens ellipticals and spirals into future training."
+  },
+  {
+    id: "Q42",
+    difficulty: "standard",
+    persona: "generalist",
+    role: "ishaan",
+    topic: "Confirmed vs Grade B Blind Tiering",
+    question_text: "Why did you split your untouched blind HSC evaluation into a Confirmed tier (`N=551`) and an Exploratory Grade B tier (`N=501`) rather than combining them into one headline accuracy?",
+    follow_up_prompt: "What distinct insight would we lose if all 448 blind positives were lumped together?",
+    required_concepts: [
+      { label: "Grade B visual candidates lack spectroscopic confirmation so mixing them contaminates ground truth", patterns: ["spectroscop", "unconfirmed", "visual", "grade b", "ground truth", "contaminat", "uncertain"] },
+      { label: "Keeping tiers separate exposes high agreement on HSC-selected Grade B vs weak agreement on non-HSC faint catalogs", patterns: ["separate", "agreement", "hsc-selected", "faint", "tier", "hide", "mask"] },
+    ],
+    quantitative_anchors: [
+      { label: "Confirmed N=551 (249 pos + 302 neg): 0.7065 full / 0.7102 fixed AUC; Grade B N=501 (199 pos + 302 neg): 0.8957 / 0.9228 AUC", display: "N=551 (0.7065/0.7102) vs Grade B N=501 (0.8957/0.9228)", patterns: ["551", "501", "0.7065", "0.8957", "0.9228", "249", "199"] },
+    ],
+    required_caveats: [
+      { label: "Grade B agreement remains explicitly exploratory without spectroscopic redshifts, and neither tier guides training", patterns: ["exploratory", "redshift", "do not guide", "untouched", "spectroscop"] },
+    ],
+    anti_patterns: [],
+    model_answer: "Combining confirmed lenses with unconfirmed Grade B visual candidates would blur ground truth and mask distinct failure modes. In our blind confirmation, N=551 pairs 249 spectroscopically or Grade-A confirmed positives with 302 negatives, scoring 0.7065 ROC AUC for full randomization and 0.7102 for fixed. Separately, our exploratory N=501 tier pairs 199 SuGOHI Grade B candidates against those same 302 negatives, reaching 0.8957 AUC and 0.9228 under fixed. Separating them shows our model generalizes strongly to HSC-style rings while highlighting where ultra-faint external catalogs fail—all while keeping Grade B strictly labeled exploratory."
   }
 ];

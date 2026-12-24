@@ -133,4 +133,32 @@
 | without_noise_randomization | dev_bal_pureA_v3_grouped | 0.8090 | 0.2086 | 0.8942 | 0.8648 |
 | without_contrast_randomization | zs_v3 | 0.2161 | 0.2483 | 0.4188 | 0.3761 |
 | without_contrast_randomization | dev115_v3_grouped | 0.8894 | 0.4603 | 0.8178 | 0.7311 |
+| without_contrast_randomization | dev_bal_pureA_v3_grouped | 0.5382 | 0.1987 | 0.7123 | 0.7353 |
 | without_contrast_randomization | dev_bal_pureA_v3_grouped | 0.8241 | 0.1987 | 0.9130 | 0.8943 |
+
+## 6. Blind Confirmation Sub-Catalog & Negative-Brightness Diagnostic Breakdown (Zero-Retraining Audit)
+Wait—why did the untouched blind confirmed AUC drop to `0.7065` (`dev_bal_pureA_v3_grouped`) and `0.5862` (`dev115_v3_grouped`) after `0.9950`–`0.9978` on `N=271`? Stratified cutout physics (`center peak DN`, outer-annulus `ring 98th pct DN`, and sky `MAD`) under `full_randomization` isolate two physical selection shifts rather than overfitting:
+
+### 6A. Negative Cutout Brightness Distribution (`dev115` vs `dev_bal_pureA` FPR)
+| negative_subset | N | cpeak_med (DN) | cpeak_p90 (DN) | ring98_med (DN) | sky_mad (DN) | dev115_fpr | dev_bal_pureA_fpr | fixed_dev_bal_fpr |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dev-115 Negatives (train pool) | 70 | 0.16 | 2.10 | 2.2 | 0.0602 | — | — | — |
+| N=271 Batch 2 Negatives | 166 | 0.18 | 4.13 | 2.3 | 0.0620 | 0.0060 | 0.0120 | — |
+| Blind HSC Offset Negatives | 64 | 0.18 | 1.37 | 2.2 | 0.0657 | 0.0156 | 0.0000 | — |
+| Blind SDSS Galaxy Negatives | 238 | 5.18 | 19.13 | 15.7 | 0.0659 | 0.6513 | 0.2731 | 0.1849 |
+
+*Reference positives for scale:* `Dev-115 Lenses` (`N=45`) have `cpeak_med = 13.06 DN` (`p90 = 22.99`), and `N=271 Grade A Lenses` (`N=105`) have `cpeak_med = 12.26 DN` (`p90 = 30.29`). Because `Dev-115` was trained mostly against near-blank `0.16 DN` sky/offset negatives, it partially relied on central brightness, causing a `65.1%` false-positive rate on `5.18 DN` SDSS field galaxies (`Dev-Bal Pure-A` cuts this by more than half to `27.3%`, while holding `0.0%` FPR on the `64` HSC offset negatives).
+
+### 6B. Blind Positive Recall & ROC AUC by Sub-Catalog (vs. All `302` Blind Negatives)
+| positive_subcatalog | N | cpeak_med (DN) | ring98_med (DN) | dev115_rec | dev115_auc | dev_bal_pureA_rec | dev_bal_pureA_auc |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S4TM/arXiv:2205.05307 | 28 | 0.40 | 2.1 | 0.0357 | 0.150 | 0.0357 | 0.229 |
+| CFHTLS (Olsen+06) | 33 | 0.69 | 2.6 | 0.2121 | 0.326 | 0.2727 | 0.500 |
+| SLACS/BOSS_HST (Talbot/Moustakas) | 72 | 15.37 | 43.9 | 0.7500 | 0.630 | 0.5278 | 0.751 |
+| Other_lenscat | 38 | 17.83 | 36.7 | 0.7632 | 0.668 | 0.6579 | 0.797 |
+| confirmed_sugohi_spectro_z | 44 | 11.80 | 32.8 | 0.8864 | 0.781 | 0.6591 | 0.844 |
+| Lensed Quasars (ast.cam) | 14 | 46.28 | 125.9 | 0.7857 | 0.780 | 0.8571 | 0.883 |
+| DESI (Huang/Stein) | 20 | 16.79 | 51.4 | 0.9500 | 0.748 | 0.9500 | 0.956 |
+| exploratory_multipaper_grade_b | 199 | 12.68 | 31.4 | 0.9296 | 0.815 | 0.8543 | 0.896 |
+
+*Key scientific takeaway:* On bright, ground/HSC-scale lenses (`DESI`, `Lensed Quasars`, `confirmed_sugohi_spectro_z`, and `Grade B`), `dev_bal_pureA_v3_grouped` reaches `0.844`–`0.956` ROC AUC even against all `302` blind negatives (`0.870` on `confirmed_sugohi_spectro_z` and `0.923` on `Grade B` under `fixed`). The overall confirmed AUC (`0.7065`) is pulled down primarily by compact/faint sub-arcsecond catalogs (`S4TM` at `0.40 DN` peak and `CFHTLS Olsen+06` at `0.69 DN`) plus the `5.18 DN` SDSS bright-galaxy negative shift.

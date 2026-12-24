@@ -36,7 +36,7 @@ def _extract_existing_ids(bank_text: str) -> set[str]:
 def _validate_and_normalize(items: list[dict], existing_ids: set[str]) -> list[dict]:
     used_ids = set(existing_ids)
     next_num = max(
-        [int(qid[1:]) for qid in used_ids if re.match(r"^Q\d+$", qid)] + [36]
+        [int(qid[1:]) for qid in used_ids if re.match(r"^Q\d+$", qid)] + [42]
     ) + 1
 
     cleaned: list[dict] = []

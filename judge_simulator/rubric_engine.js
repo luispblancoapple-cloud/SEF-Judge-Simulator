@@ -32,6 +32,12 @@ const ASTRO_NORMALIZATIONS = [
   [/\b(?:e\s*shan|ishaan)\b/gi, "Ishaan"],
   [/\b(?:adwait|advait|advaith)\b/gi, "Advaith"],
   [/\blouis\b/gi, "Luis"],
+  [/\b(?:arc\s*sin\s*h?|a\s*sinh)\b/gi, "arcsinh"],
+  [/\bsu\s*go\s*hi\b/gi, "SuGOHI"],
+  [/\bs\s*4\s*t\s*m\b/gi, "S4TM"],
+  [/\bc\s*f\s*h\s*t\s*l\s*s\b/gi, "CFHTLS"],
+  [/\bs\s*l\s*a\s*c\s*s\b/gi, "SLACS"],
+  [/\bmix\s*up\b/gi, "Mixup"],
 ];
 
 const FILLER_REGEX = /\b(?:um+|uh+|er+|ah+|like|you know|sort of|kind of|basically|literally)\b/gi;
